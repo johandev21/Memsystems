@@ -1,0 +1,147 @@
+/* base.css — global element defaults and @layer base */
+
+.typeset-chat {
+  --typeset-font-body: var(--font-primary);
+  --typeset-font-heading: var(--font-primary);
+  --typeset-font-mono: var(--font-code);
+  --typeset-size: var(--type-size-body);
+  --typeset-leading: 1.7;
+  --typeset-flow: 1.25em;
+}
+
+@media (max-width: 639px) {
+  .typeset-chat {
+    --typeset-size: var(--type-size-prose-compact);
+    --typeset-leading: 1.55;
+    --typeset-flow: 0.875em;
+  }
+}
+
+/*
+ * Document viewers (sources panel). Same type ramp as chat, one step down:
+ * the panel is a side surface, so prose should sit below the chat's reading
+ * size while keeping chat's own --type-size-body untouched.
+ */
+.typeset-compact {
+  --typeset-size: var(--type-size-prose-compact);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-color: var(--surface-border) transparent;
+    scrollbar-width: thin;
+  }
+
+  html {
+    font-family: var(--font-primary);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-primary);
+    font-size: var(--type-size-body);
+    line-height: var(--type-leading-body);
+    font-feature-settings:
+      "ss01" 1,
+      "cv11" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    text-wrap: pretty;
+    overscroll-behavior: none;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-primary);
+    line-height: var(--type-leading-heading);
+    letter-spacing: var(--type-tracking-heading);
+  }
+
+  :where(strong, b) {
+    font-weight: 600;
+  }
+
+  :where(button, input, textarea, select) {
+    font: inherit;
+  }
+
+  /* Optimize touch responsiveness and eliminate tap delay */
+  :where(button, a, [role="button"], [role="tab"], .tappable) {
+    touch-action: manipulation;
+  }
+
+  /* Prevent long-press text selection and callouts on controls */
+  :where(button, [role="button"], [role="tab"]) {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Native scroll containers match the compact shadcn ScrollArea treatment. */
+.native-scrollbar {
+  scrollbar-color: auto;
+  scrollbar-width: auto;
+}
+
+.native-scrollbar::-webkit-scrollbar,
+.native-scrollbar::-webkit-scrollbar-track,
+.native-scrollbar::-webkit-scrollbar-thumb,
+.native-scrollbar::-webkit-scrollbar-button,
+.native-scrollbar::-webkit-scrollbar-corner {
+  all: revert;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-color: var(--surface-border);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--surface-border-strong);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+  }
+}
+
+/* Text selection */
+::selection {
+  background: var(--selection-background);
+  color: var(--selection-foreground, currentColor);
+}
+
+/* Remove Edge password reveal/clear icons */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+

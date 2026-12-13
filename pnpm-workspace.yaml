@@ -1,0 +1,26 @@
+packages:
+  - "frontend"
+  - "backend"
+
+# Corepack enforces packageManager before pnpm starts. Disable pnpm's duplicate
+# resolver so frozen installs use the same application lockfile on every OS.
+pmOnFail: ignore
+
+minimumReleaseAge: 0
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - chokidar@4.0.3
+  - reselect@5.1.1
+  - semver@6.3.1
+  - undici-types@6.21.0
+
+allowBuilds:
+  esbuild: true
+  msw: true
+  bufferutil: true
+  core-js: true
+  utf-8-validate: true
+  sharp: true
+  unrs-resolver: true
+  '@swc/core': true
+  '@scarf/scarf': false

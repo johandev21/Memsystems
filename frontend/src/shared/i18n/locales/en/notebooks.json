@@ -1,0 +1,244 @@
+{
+  "banner": {
+    "add": "Add banner",
+    "cancelEdits": "Cancel edits",
+    "canvas": "Notebook banner",
+    "change": "Change",
+    "dragToReposition": "Drag to reposition",
+    "editNotebook": "Edit notebook",
+    "noImage": "No banner image set",
+    "previewAlt": "Notebook Banner Preview",
+    "previewRegion": "Notebook banner preview",
+    "remove": "Remove banner",
+    "removeBanner": "Remove Banner",
+    "save": "Save",
+    "saving": "Saving…",
+    "titleAria": "Notebook title",
+    "titlePlaceholder": "Notebook Title",
+    "titleRequired": "Title is required",
+    "untitledNotebook": "Untitled Notebook",
+    "updated": "Notebook updated",
+    "updateFailed": "Failed to update notebook",
+    "upload": "Upload",
+    "uploadHint": "Upload an image to customize your notebook",
+    "uploadImage": "Upload Banner Image"
+  },
+  "description": {
+    "addDetailed": "Add a detailed description for your notebook...",
+    "ariaLabel": "Notebook description",
+    "label": "Description",
+    "less": "Less",
+    "more": "More",
+    "placeholder": "Describe what this notebook is for…"
+  },
+  "folders": {
+    "collapseFolder": "Collapse folder",
+    "create": "Create",
+    "created": "Folder \"{{name}}\" created",
+    "createFailed": "Failed to create folder",
+    "expandFolder": "Expand folder",
+    "newFolderPlaceholder": "New folder name...",
+    "noFoldersFound": "No folders found",
+    "notebookRoot": "Notebook Root",
+    "searchPlaceholder": "Search folders..."
+  },
+  "groundingMode": {
+    "descriptions": {
+      "free": "Answers freely, using sources only when relevant",
+      "moderate": "Sources first, then labeled general knowledge",
+      "strict": "Answers only from sources"
+    },
+    "drawerDescription": "Choose how strictly the AI adheres to your sources.",
+    "free": "Free",
+    "label": "Grounding Mode",
+    "moderate": "Moderate",
+    "strict": "Strict"
+  },
+  "library": {
+    "breadcrumbAria": "Breadcrumb",
+    "create": {
+      "aria": "Create",
+      "folder": "Folder",
+      "folderDescription": "Group notebooks together",
+      "label": "Create new",
+      "newFolder": "New folder",
+      "folderPlaceholder": "Folder name",
+      "newNotebook": "New notebook",
+      "notebookPlaceholder": "Notebook title",
+      "notebook": "Notebook",
+      "notebookDescription": "Start a blank notebook",
+      "importNotebook": "Import notebook",
+      "importNotebookDescription": "Upload a .memsys bundle"
+    },
+    "dnd": {
+      "dragCancel": "Moving {{name}} was cancelled.",
+      "dragEnd": "Dropped {{name}} on {{target}}.",
+      "dragEndNone": "{{name}} was returned to its starting position.",
+      "dragOver": "{{name}} is over {{target}}.",
+      "dragOverNone": "{{name}} is no longer over a drop target.",
+      "dragStart": "Picked up {{name}}.",
+      "instructions": "To move a notebook or folder, focus its card and press Space. Use the arrow keys to move it, press Space to drop it, or Escape to cancel."
+    },
+    "dropToMove": "Drop here to move to {{target}}",
+    "editAria": "Edit {{label}}",
+    "back": "Back",
+    "emptyFolderDescription": "Drag notebooks here or use the + button to create one.",
+    "emptyFolderTitle": "This folder is empty",
+    "emptyLibraryDescription": "Use the + button to create your first notebook or folder.",
+    "emptyLibraryTitle": "No notebooks yet",
+    "folder": "folder",
+    "folderCardAria_one": "{{name}}, {{count}} notebook",
+    "folderCardAria_other": "{{name}}, {{count}} notebooks",
+    "heroSubtitle": "Pick up where you left off, or start something fresh.",
+    "heroTitle": "Make progress on what matters.",
+    "itemActions": "Actions for {{name}}",
+    "library": "Library",
+    "loadFailedDescription": "Something went wrong while loading your notebooks. Check your connection and try again.",
+    "loadFailedTitle": "Couldn't load your library",
+    "moveToFolder": "Move to folder",
+    "moving": "Moving {{name}}",
+    "notebook": "notebook",
+    "removeFolder": "Remove Folder",
+    "removeFolderConfirm": "Deleting “{{name}}” will also delete all subfolders and notebooks inside it. They will be permanently deleted after 30 days.",
+    "removeNotebook": "Delete Notebook",
+    "removeNotebookConfirm": "Permanently delete “{{title}}” and all of its contents? This cannot be undone.",
+    "rename": "Rename",
+    "exportNotebook": "Export Notebook",
+    "retry": "Retry",
+    "selectDestinationFolder": "Select destination folder",
+    "sort": {
+      "aria": "Sort library",
+      "createdAt": "Date created",
+      "createdAtDescription": "Recently created first",
+      "name": "Name",
+      "nameDescription": "Alphabetical order",
+      "updatedAt": "Last modified",
+      "updatedAtDescription": "Recently changed first"
+    },
+    "toasts": {
+      "folderCreateFailed": "Failed to create folder",
+      "folderRemoveFailed": "Failed to remove folder",
+      "folderUpdateFailed": "Failed to update folder",
+      "notebookCreateFailed": "Failed to create notebook",
+      "notebookRemoveFailed": "Failed to delete notebook",
+      "notebookUpdateFailed": "Failed to update notebook",
+      "importing": "Importing notebook…",
+      "importSuccess": "Notebook imported successfully",
+      "importFailed": "Failed to import notebook"
+    },
+    "untitledFolder": "Untitled folder",
+    "untitledNotebook": "Untitled notebook"
+  },
+  "notebook": {
+    "editTitle": "Edit notebook title",
+    "renamed": "Notebook renamed",
+    "renameFailed": "Failed to rename notebook"
+  },
+  "panels": {
+    "addSource": "Add source",
+    "backToMaterial": "Back to Material",
+    "chat": "Chat",
+    "collapseAll": "Collapse all folders",
+    "collapseSources": "Collapse sources",
+    "collapseStudio": "Collapse studio",
+    "expandAll": "Expand all folders",
+    "expandSources": "Expand sources",
+    "expandStudio": "Expand studio",
+    "newFolder": "New folder",
+    "sections": "Notebook sections",
+    "sources": "Sources",
+    "studio": "Studio",
+    "searchSources": "Search sources"
+  },
+  "resources": {
+    "basedOnBrief": "based on brief",
+    "basedOnSources_one": "based on {{count}} source",
+    "basedOnSources_other": "based on {{count}} sources",
+    "processingSources": "processing sources"
+  },
+  "settings": {
+    "agentAccess": {
+      "descriptions": {
+        "inherit": "Use the workspace default for this notebook.",
+        "off": "Agents cannot access this notebook.",
+        "on": "Agents can read and change this notebook.",
+        "read_only": "Agents can read this notebook but cannot change it."
+      },
+      "inherit": "Inherit ({{level}})",
+      "label": "Agent access",
+      "updateFailed": "Failed to update agent access",
+      "updated": "Agent access updated",
+      "values": {
+        "off": "Off",
+        "on": "On",
+        "read_only": "Read-only"
+      }
+    },
+    "appSettings": "App settings",
+    "ariaLabel": "Notebook settings",
+    "cancel": "Cancel",
+    "clearChat": "Clear chat",
+    "delete": "Delete notebook",
+    "deleteConfirm": "Permanently delete “{{title}}” and all associated sources and notes?",
+    "deleted": "Notebook deleted",
+    "deleteFailed": "Failed to delete notebook",
+    "deleting": "Deleting…",
+    "description": "Edit or manage this notebook.",
+    "edit": "Edit notebook",
+    "export": "Export notebook",
+    "exporting": "Exporting notebook…",
+    "exportFailed": "Failed to export notebook",
+    "exportSuccess": "Notebook exported successfully",
+    "groundingModeFailed": "Failed to update grounding mode",
+    "groundingModeUpdated": "Grounding mode updated",
+    "thisNotebook": "this notebook",
+    "title": "Notebook"
+  },
+  "sources": {
+    "noSources": "No sources yet. Add a source first to generate a study material."
+  },
+  "studio": {
+    "generationActivity": "Generation activity",
+    "inProgress_one": "{{count}} in progress",
+    "inProgress_other": "{{count}} in progress",
+    "failedCount_one": "{{count}} failed",
+    "failedCount_other": "{{count}} failed",
+    "dismissErrors": "Dismiss errors",
+    "cancelGeneration": "Cancel generation",
+    "dismiss": "Dismiss",
+    "dismissError": "Dismiss error",
+    "failedToGenerate": "Failed to generate {{kind}}",
+    "generating": "Generating {{kind}}...",
+    "generationFailed": "Generation failed",
+    "audioOverview": {
+      "writing_script": "Writing the overview script…",
+      "synthesizing_audio": "Creating the audio…"
+    },
+    "newMaterial": "New study material",
+    "noSourcesTooltip": "Add at least one source to generate study materials.",
+    "resources": {
+      "flashcards": "Flashcards",
+      "mindMap": "Mind Map",
+      "quiz": "Quiz",
+      "roadmap": "Roadmap",
+      "slides": "Slides",
+      "audioOverview": "Audio Overview"
+    },
+    "tooltipGenerating": "{{label}} (Generating...)"
+  },
+  "upload": {
+    "browse": "Browse files",
+    "browseOrDrop": "Click to browse or drag & drop image",
+    "description": "Select an image file from your computer. You can drag & zoom it directly on the banner canvas afterwards.",
+    "formats": "JPG, PNG, WebP up to 2MB",
+    "inputAria": "Upload notebook banner image",
+    "title": "Upload Banner Image",
+    "tooLarge": "Image is too large ({{size}}MB). Max 2MB.",
+    "unsupportedFormat": "Unsupported image format ({{type}}). Use JPG, PNG, or WebP."
+  },
+  "viewer": {
+    "goBack": "Go back",
+    "loadFailed": "Failed to load study material",
+    "select": "Select a study material to view its contents"
+  }
+}

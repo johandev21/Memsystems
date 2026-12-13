@@ -1,0 +1,97 @@
+{
+  "actions": {
+    "collapse": "Collapse",
+    "collapseAll": "Collapse all",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "expand": "Expand",
+    "expandAll": "Expand all",
+    "moveToFolder": "Move to folder",
+    "moveToRoot": "Move to Study Materials",
+    "moveToSourcesRoot": "Move to Sources root",
+    "newFolder": "New folder",
+    "newSubfolder": "New subfolder",
+    "rename": "Rename"
+  },
+  "defaults": {
+    "folder": "folder",
+    "item": "Item",
+    "studyMaterial": "Study material",
+    "untitledFolder": "Untitled folder"
+  },
+  "deleteDialog": {
+    "description": "Delete \"{{name}}\"? It will be permanently deleted after 30 days.",
+    "folderDescription": "Deleting \"{{name}}\" will also delete all subfolders and items inside it. They will be permanently deleted after 30 days.",
+    "folderTitle": "Delete folder",
+    "materialTitle": "Delete study material",
+    "prototypeDescription": "Delete \"{{name}}\" from this in-memory prototype?"
+  },
+  "errors": {
+    "commandFailed": "Command failed",
+    "connection": "Please check your connection and try again.",
+    "deleteFailed": "Failed to delete",
+    "deleteFolderFailed": "Failed to delete folder",
+    "deleteMaterialFailed": "Failed to delete material",
+    "duplicateFailed": "Failed to duplicate material",
+    "invalidMove": "Invalid move",
+    "loadFailed": "Failed to load study materials",
+    "materialNotFound": "Material not found",
+    "moveFailed": "Failed to move item",
+    "nameEmpty": "Name cannot be empty",
+    "refreshFailed": "Failed to refresh.",
+    "renameFailed": "Failed to rename",
+    "renameFolderFailed": "Failed to rename folder",
+    "renameMaterialFailed": "Failed to rename material",
+    "retry": "Retry",
+    "retrying": "Retrying...",
+    "unknownCommand": "Unknown command"
+  },
+  "header": {
+    "collapseAllFolders": "Collapse all folders",
+    "collapsePanel": "Collapse study materials",
+    "dragToFolder": "Drag to a folder",
+    "dropToRoot": "Drop to move to root",
+    "expandAllFolders": "Expand all folders",
+    "expandPanel": "Expand study materials",
+    "newFolder": "New folder",
+    "search": "Search study materials",
+    "title": "Study Materials"
+  },
+  "search": {
+    "clear": "Clear search",
+    "close": "Close search",
+    "defaultPlaceholder": "Search...",
+    "emptyDescription": "No materials match \"{{query}}\"",
+    "emptyTitle": "No study materials found",
+    "match_one": "{{count}} match",
+    "match_other": "{{count}} matches",
+    "placeholder": "Search study materials..."
+  },
+  "lastAction": {
+    "created": "Created {{name}}.",
+    "deleted": "Deleted {{name}} from the local prototype.",
+    "duplicated": "Duplicated {{name}}.",
+    "moved": "Moved {{name}} to {{targetName}}.",
+    "ready": "Ready to move study materials in memory.",
+    "renamed": "Renamed {{previousName}} to {{nextName}}."
+  },
+  "mobile": {
+    "newFolderDescription": "Organize study materials into folders."
+  },
+  "row": {
+    "actionsFor": "Actions for {{name}}",
+    "dragHandle": "Drag to move",
+    "itemName": "Item name"
+  },
+  "tree": {
+    "ariaLabel": "Study materials",
+    "emptyFolder": "This folder is empty",
+    "emptyFolderDescription": "Move materials here or tap + to generate new ones.",
+    "emptyDescription": "Add materials and organize them into folders.",
+    "emptyDescriptionPrototype": "Create a folder to begin the in-memory prototype.",
+    "emptyTitle": "Make this your study space",
+    "mobileEmptyDescription": "Add materials and organize them into folders.",
+    "loading": "Loading study materials",
+    "updating": "Updating study materials"
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "actions": {
+    "auto": "Auto",
+    "autoDecides": "Auto (la IA decide)",
+    "back": "Atrás",
+    "custom": "Personalizado",
+    "done": "Listo",
+    "generate": "Generar",
+    "generateKind": "Generar {{kind}}",
+    "generateNow": "Generar {{kind}} ahora",
+    "nextStep": "Siguiente paso",
+    "view": "Ver"
+  },
+  "capabilityGate": {
+    "chooseModel": "Elegir un modelo",
+    "description": "{{name}} no admite salida estructurada, necesaria para generar materiales de estudio. Elige un modelo que la admita para continuar.",
+    "pickerTitle": "Elegir un modelo",
+    "refreshCatalog": "Actualizar el catálogo en Ajustes",
+    "searchPlaceholder": "Buscar modelos...",
+    "title": "Este modelo no puede generar materiales de estudio",
+    "unverifiedDescription": "No se pudieron verificar las capacidades de los modelos con el AI Gateway, así que la generación de materiales de estudio está bloqueada. Actualiza el catálogo en Ajustes y elige un modelo que admita salida estructurada."
+  },
+  "dialog": {
+    "close": "Cerrar",
+    "gatewayDescription": "Se requiere una clave del Gateway de IA para generar materiales de estudio.",
+    "title": "Generar {{kind}}"
+  },
+  "errors": {
+    "connectionClosed": "La conexión se cerró antes de terminar.",
+    "noRequestId": "El servidor no devolvió un ID de solicitud",
+    "timedOut": "La generación agotó el tiempo de espera del servidor. Inténtalo de nuevo."
+  },
+  "fields": {
+    "customInstructions": "Instrucciones personalizadas",
+    "destinationFolder": "Carpeta de destino",
+    "detailLevelStep2": "2. Nivel de detalle",
+    "detailLevelStep3": "3. Nivel de detalle",
+    "folder": "Carpeta",
+    "freeHint": "Sin fuentes seleccionadas: se generará desde el conocimiento general.",
+    "instructions": "Instrucciones",
+    "knowledgeSources": "Fuentes de conocimiento",
+    "knowledgeSourcesStep3": "3. Fuentes de conocimiento",
+    "knowledgeSourcesStep4": "4. Fuentes de conocimiento",
+    "sources": "Fuentes",
+    "targetDifficulty": "1. Dificultad objetivo"
+  },
+  "flashcards": {
+    "cardsLabel": "2. Tarjetas",
+    "countMax": "{{count}} tarjetas (máx. {{max}})",
+    "countMax_many": "{{count}} tarjetas (máx. {{max}})",
+    "countMax_one": "{{count}} tarjeta (máx. {{max}})",
+    "countMax_other": "{{count}} tarjetas (máx. {{max}})",
+    "count_many": "{{count}} tarjetas",
+    "count_one": "{{count}} tarjeta",
+    "count_other": "{{count}} tarjetas",
+    "customCountAria": "Cantidad personalizada de tarjetas",
+    "difficulty": {
+      "easy": {
+        "desc": "Definiciones simples y recuerdo",
+        "title": "Básico"
+      },
+      "hard": {
+        "desc": "Análisis profundo y aplicación",
+        "title": "Avanzado"
+      },
+      "medium": {
+        "desc": "Comprensión conceptual",
+        "title": "Estándar"
+      }
+    },
+    "difficultyLabel": "1. Dificultad",
+    "instructionsPlaceholder": "¿Qué temas deben cubrir estas tarjetas?",
+    "sourcesLabel": "3. Fuentes de conocimiento"
+  },
+  "kinds": {
+    "mind_map": "Mapa mental",
+    "quiz": "Cuestionario",
+    "roadmap": "Ruta de aprendizaje",
+    "simple_flashcard": "Tarjetas",
+    "slides": "Diapositivas",
+    "audio_overview": "Resumen de audio"
+  },
+  "knowledge": {
+    "defaultEmptySources": "No hay fuentes en el cuaderno. El material se generará con conocimientos generales.",
+    "defaultPlaceholder": "¿Qué debe cubrir? Describe temas, áreas de enfoque o tono...",
+    "emptySources": "No hay fuentes en el cuaderno. {{kind}} se generará con conocimientos generales.",
+    "noneSelected": "Ninguna seleccionada (conocimientos generales)",
+    "searchAriaLabel": "Buscar fuentes",
+    "searchPlaceholder": "Buscar fuentes...",
+    "loadingSources": "Cargando fuentes…",
+    "loadMoreSources": "Cargar más fuentes",
+    "selectAll": "Seleccionar visibles",
+    "selected_one": "{{count}} fuente seleccionada",
+    "selected_many": "{{count}} fuentes seleccionadas",
+    "selected_other": "{{count}} fuentes seleccionadas",
+    "selectedCount": "{{count}} seleccionadas",
+    "selectedCount_one": "{{count}} seleccionada",
+    "selectedCount_many": "{{count}} seleccionadas",
+    "selectedCount_other": "{{count}} seleccionadas"
+  },
+  "mindMap": {
+    "colorGroups": {
+      "grouped": {
+        "desc": "Colorea los conceptos relacionados por tema",
+        "title": "Colores agrupados"
+      },
+      "plain": {
+        "desc": "Usa la apariencia estándar de los nodos",
+        "title": "Simple"
+      }
+    },
+    "customCountAria": "Cantidad personalizada de nodos",
+    "detail": {
+      "basic": {
+        "desc": "Conceptos clave y relaciones esenciales",
+        "title": "Básico"
+      },
+      "detailed": {
+        "desc": "Etiquetas más ricas y conexiones explicativas",
+        "title": "Detallado"
+      }
+    },
+    "instructionsPlaceholder": "¿Qué debe explicar este mapa? Describe el tema, la pregunta o las conexiones...",
+    "mapSizeLabel": "1. Tamaño del mapa",
+    "nodeCount_one": "{{count}} nodo",
+    "nodeCount_many": "{{count}} nodos",
+    "nodeCount_other": "{{count}} nodos",
+    "nodeCountMax": "{{count}} nodos (máx. {{max}})",
+    "nodeCountMax_one": "{{count}} nodo (máx. {{max}})",
+    "nodeCountMax_many": "{{count}} nodos (máx. {{max}})",
+    "nodeCountMax_other": "{{count}} nodos (máx. {{max}})",
+    "visualGroupingLabel": "3. Agrupación visual"
+  },
+  "options": {
+    "auto": {
+      "description": "La IA elige la mejor opción."
+    }
+  },
+  "practice": {
+    "customProblemAria": "Cantidad personalizada de problemas",
+    "difficulty": {
+      "easy": {
+        "desc": "Fundamentos y pasos únicos",
+        "title": "Calentamiento"
+      },
+      "hard": {
+        "desc": "Varios pasos y transferencia",
+        "title": "Desafío"
+      },
+      "medium": {
+        "desc": "Aplicación equilibrada",
+        "title": "Estándar"
+      }
+    },
+    "instructionsPlaceholder": "Temas, habilidades, tipos de problemas (cálculos, razonamiento de código, explicaciones)...",
+    "problemCount_one": "{{count}} problema",
+    "problemCount_many": "{{count}} problemas",
+    "problemCount_other": "{{count}} problemas",
+    "problemCountMax": "{{count}} problemas (máx. {{max}})",
+    "problemCountMax_one": "{{count}} problema (máx. {{max}})",
+    "problemCountMax_many": "{{count}} problemas (máx. {{max}})",
+    "problemCountMax_other": "{{count}} problemas (máx. {{max}})",
+    "problemsLabel": "2. Cantidad de problemas"
+  },
+  "quiz": {
+    "customQuestionAria": "Cantidad personalizada de preguntas",
+    "difficulty": {
+      "easy": {
+        "desc": "Recuerdo básico y definiciones",
+        "title": "Calentamiento"
+      },
+      "hard": {
+        "desc": "Razonamiento profundo y casos límite",
+        "title": "Desafío"
+      },
+      "medium": {
+        "desc": "Aplicación equilibrada",
+        "title": "Estándar"
+      }
+    },
+    "instructionsPlaceholder": "Proporciona áreas de enfoque, temas o instrucciones específicas para este cuestionario...",
+    "questionCount_one": "{{count}} pregunta",
+    "questionCount_many": "{{count}} preguntas",
+    "questionCount_other": "{{count}} preguntas",
+    "questionCountMax": "{{count}} preguntas (máx. {{max}})",
+    "questionCountMax_one": "{{count}} pregunta (máx. {{max}})",
+    "questionCountMax_many": "{{count}} preguntas (máx. {{max}})",
+    "questionCountMax_other": "{{count}} preguntas (máx. {{max}})",
+    "questionPreset": "{{count}} preg.",
+    "questionPreset_one": "{{count}} preg.",
+    "questionPreset_many": "{{count}} preg.",
+    "questionPreset_other": "{{count}} preg.",
+    "questionsLabel": "2. Cantidad de preguntas"
+  },
+  "roadmap": {
+    "autoLabel": "Auto (la IA decide las fases óptimas)",
+    "customPhaseAria": "Cantidad personalizada de fases",
+    "detail": {
+      "basic": {
+        "desc": "Solo títulos de fases e hitos",
+        "title": "Básico"
+      },
+      "detailed": {
+        "desc": "Temas en profundidad y objetivos de aprendizaje",
+        "title": "Detallado"
+      }
+    },
+    "instructionsPlaceholder": "¿Qué quieres aprender? Describe el tema, el objetivo o la habilidad que buscas...",
+    "phaseCount_one": "{{count}} fase",
+    "phaseCount_many": "{{count}} fases",
+    "phaseCount_other": "{{count}} fases",
+    "phaseCountMax": "{{count}} fases (máx. {{max}})",
+    "phaseCountMax_one": "{{count}} fase (máx. {{max}})",
+    "phaseCountMax_many": "{{count}} fases (máx. {{max}})",
+    "phaseCountMax_other": "{{count}} fases (máx. {{max}})",
+    "phasesLabel": "1. Cantidad de fases"
+  },
+  "slides": {
+    "count_one": "{{count}} diapositiva",
+    "count_many": "{{count}} diapositivas",
+    "count_other": "{{count}} diapositivas",
+    "countMax": "{{count}} diapositivas (máx. {{max}})",
+    "countMax_one": "{{count}} diapositiva (máx. {{max}})",
+    "countMax_many": "{{count}} diapositivas (máx. {{max}})",
+    "countMax_other": "{{count}} diapositivas (máx. {{max}})",
+    "customCountAria": "Cantidad personalizada de diapositivas",
+    "detail": {
+      "basic": {
+        "desc": "Viñetas concisas",
+        "title": "Básico"
+      },
+      "detailed": {
+        "desc": "Viñetas detalladas + texto",
+        "title": "Detallado"
+      }
+    },
+    "instructionsPlaceholder": "¿Qué debe explicar esta presentación? Describe el tema, el público o el hilo narrativo...",
+    "numberOfSlidesLabel": "1. Cantidad de diapositivas",
+    "themes": {
+      "academic": {
+        "desc": "Estilo de clase clásico",
+        "title": "Académico"
+      },
+      "dark": {
+        "desc": "Presentación pizarra, acento cian",
+        "title": "Oscuro"
+      },
+      "editorial": {
+        "desc": "Papel cálido, estilo serif",
+        "title": "Editorial"
+      },
+      "light": {
+        "desc": "Brillante, apto para imprimir",
+        "title": "Claro"
+      },
+      "technical": {
+        "desc": "Azul marino profundo, detalle neón",
+        "title": "Técnico"
+      },
+      "warm": {
+        "desc": "Energía intensa de brasas",
+        "title": "Cálido"
+      }
+    },
+    "themeTooltip": "{{title}}: {{desc}}",
+    "visualThemeLabel": "2. Tema visual"
+  },
+  "standard": {
+    "briefLabel": "Instrucciones breves para {{kind}} (opcional)",
+    "briefPlaceholder": "Describe los temas o áreas de enfoque que debe incluir {{kind}}..."
+  },
+  "toasts": {
+    "cancelled": "Generación cancelada",
+    "failed": "No se pudo generar {{kind}}: {{message}}",
+    "startFailed": "La generación falló: {{message}}",
+    "success": "¡Generación de {{kind}} completada!"
+  },
+  "wizard": {
+    "nextHintFocus": "Configura las áreas de enfoque a continuación",
+    "nextHintInstructions": "Configura las instrucciones personalizadas a continuación",
+    "nextHintKnowledge": "Configura las fuentes de conocimiento y el resumen a continuación",
+    "nextHintOptions": "Continúa configurando las opciones",
+    "stepAria": "Paso {{step}}",
+    "stepOf": "Paso {{step}} de {{total}}",
+    "title": "Configuración de {{kind}}"
+  },
+  "audioOverview": {
+    "briefLabel": "Enfoque e instrucciones",
+    "instructionsPlaceholder": "Describe los temas o ideas que debe destacar este resumen de audio...",
+    "sourceRequired": "Selecciona al menos una fuente. El resumen de audio se basará en los materiales seleccionados.",
+    "selectedSources": "Fuentes seleccionadas: {{sources}}",
+    "overviewSummary": "{{format}} · {{length}} · {{audience}}",
+    "nextHintAudience": "A continuación, elige a quién va dirigido el resumen",
+    "synthesisFailed": "No se pudo generar el audio. Comprueba que Kokoro esté instalado y configurado e inténtalo de nuevo.",
+    "format": {
+      "label": "Formato",
+      "briefing": "Resumen",
+      "briefingDesc": "Un resumen breve y claro de las ideas principales.",
+      "deep_dive": "Análisis profundo",
+      "deep_diveDesc": "Una exploración detallada del tema y sus conexiones."
+    },
+    "length": {
+      "label": "Duración",
+      "short": "Corto (2–3 min)",
+      "shortDesc": "Un resumen centrado en lo esencial.",
+      "standard": "Estándar (5–7 min)",
+      "standardDesc": "Un resumen equilibrado con contexto suficiente.",
+      "extended": "Extendido (10–12 min)",
+      "extendedDesc": "Un resumen completo con más ejemplos y detalles.",
+      "estimate": "Los tiempos de escucha son estimados."
+    },
+    "audience": {
+      "label": "Público",
+      "new_to_topic": "Sin conocimientos previos",
+      "new_to_topicDesc": "Introduce los términos y explica los fundamentos.",
+      "some_background": "Con algunos conocimientos",
+      "some_backgroundDesc": "Amplía ideas conocidas y explica nuevas conexiones.",
+      "advanced": "Avanzado",
+      "advancedDesc": "Se centra en matices, supuestos e implicaciones."
+    },
+    "selectedSourceCount_one": "{{count}} fuente seleccionada",
+    "selectedSourceCount_other": "{{count}} fuentes seleccionadas"
+  }
+}

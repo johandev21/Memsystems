@@ -1,0 +1,246 @@
+{
+  "banner": {
+    "add": "Añadir portada",
+    "cancelEdits": "Cancelar cambios",
+    "canvas": "Portada del cuaderno",
+    "change": "Cambiar",
+    "dragToReposition": "Arrastra para reposicionar",
+    "editNotebook": "Editar cuaderno",
+    "noImage": "No hay imagen de portada",
+    "previewAlt": "Vista previa de la portada del cuaderno",
+    "previewRegion": "Vista previa de la portada del cuaderno",
+    "remove": "Eliminar portada",
+    "removeBanner": "Eliminar portada",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "titleAria": "Título del cuaderno",
+    "titlePlaceholder": "Título del cuaderno",
+    "titleRequired": "El título es obligatorio",
+    "untitledNotebook": "Cuaderno sin título",
+    "updated": "Cuaderno actualizado",
+    "updateFailed": "No se pudo actualizar el cuaderno",
+    "upload": "Subir",
+    "uploadHint": "Sube una imagen para personalizar tu cuaderno",
+    "uploadImage": "Subir imagen de portada"
+  },
+  "description": {
+    "addDetailed": "Añade una descripción detallada para tu cuaderno...",
+    "ariaLabel": "Descripción del cuaderno",
+    "label": "Descripción",
+    "less": "Menos",
+    "more": "Más",
+    "placeholder": "Describe para qué sirve este cuaderno…"
+  },
+  "folders": {
+    "collapseFolder": "Contraer carpeta",
+    "create": "Crear",
+    "created": "Carpeta \"{{name}}\" creada",
+    "createFailed": "No se pudo crear la carpeta",
+    "expandFolder": "Expandir carpeta",
+    "newFolderPlaceholder": "Nombre de la nueva carpeta...",
+    "noFoldersFound": "No se encontraron carpetas",
+    "notebookRoot": "Raíz del cuaderno",
+    "searchPlaceholder": "Buscar carpetas..."
+  },
+  "groundingMode": {
+    "descriptions": {
+      "free": "Responde libremente, usando las fuentes solo cuando son relevantes",
+      "moderate": "Fuentes primero, luego conocimiento general etiquetado",
+      "strict": "Responde solo desde las fuentes"
+    },
+    "drawerDescription": "Elige con qué rigor la IA se apega a tus fuentes.",
+    "free": "Libre",
+    "label": "Fundamentación",
+    "moderate": "Moderado",
+    "strict": "Estricto"
+  },
+  "library": {
+    "breadcrumbAria": "Ruta de navegación",
+    "create": {
+      "aria": "Crear",
+      "folder": "Carpeta",
+      "folderDescription": "Agrupa cuadernos",
+      "label": "Crear nuevo",
+      "newFolder": "Nueva carpeta",
+      "folderPlaceholder": "Nombre de la carpeta",
+      "newNotebook": "Nuevo cuaderno",
+      "notebookPlaceholder": "Título del cuaderno",
+      "notebook": "Cuaderno",
+      "notebookDescription": "Empezar un cuaderno en blanco",
+      "importNotebook": "Importar cuaderno",
+      "importNotebookDescription": "Subir un archivo .memsys"
+    },
+    "dnd": {
+      "dragCancel": "Se canceló el movimiento de {{name}}.",
+      "dragEnd": "Se soltó {{name}} en {{target}}.",
+      "dragEndNone": "{{name}} volvió a su posición inicial.",
+      "dragOver": "{{name}} está sobre {{target}}.",
+      "dragOverNone": "{{name}} ya no está sobre un destino.",
+      "dragStart": "Se recogió {{name}}.",
+      "instructions": "Para mover un cuaderno o una carpeta, enfoca su tarjeta y pulsa Espacio. Usa las teclas de flecha para moverlo, pulsa Espacio para soltarlo o Escape para cancelar."
+    },
+    "dropToMove": "Suelta aquí para mover a {{target}}",
+    "editAria": "Editar {{label}}",
+    "back": "Volver",
+    "emptyFolderDescription": "Arrastra cuadernos aquí o usa el botón + para crear uno.",
+    "emptyFolderTitle": "Esta carpeta está vacía",
+    "emptyLibraryDescription": "Usa el botón + para crear tu primer cuaderno o carpeta.",
+    "emptyLibraryTitle": "Aún no hay cuadernos",
+    "folder": "carpeta",
+    "folderCardAria_one": "{{name}}, {{count}} cuaderno",
+    "folderCardAria_many": "{{name}}, {{count}} cuadernos",
+    "folderCardAria_other": "{{name}}, {{count}} cuadernos",
+    "heroSubtitle": "Retoma donde lo dejaste o empieza algo nuevo.",
+    "heroTitle": "Avanza en lo que importa.",
+    "itemActions": "Acciones para {{name}}",
+    "library": "Biblioteca",
+    "loadFailedDescription": "Algo salió mal al cargar tus cuadernos. Comprueba tu conexión e inténtalo de nuevo.",
+    "loadFailedTitle": "No se pudo cargar tu biblioteca",
+    "moveToFolder": "Mover a carpeta",
+    "moving": "Moviendo {{name}}",
+    "notebook": "cuaderno",
+    "removeFolder": "Eliminar carpeta",
+    "removeFolderConfirm": "Al eliminar “{{name}}” también se eliminarán todas las subcarpetas y cuadernos que contiene. Se eliminarán permanentemente después de 30 días.",
+    "removeNotebook": "Eliminar cuaderno",
+    "removeNotebookConfirm": "¿Eliminar permanentemente “{{title}}” y todo su contenido? Esta acción no se puede deshacer.",
+    "rename": "Renombrar",
+    "exportNotebook": "Exportar cuaderno",
+    "retry": "Reintentar",
+    "selectDestinationFolder": "Seleccionar carpeta de destino",
+    "sort": {
+      "aria": "Ordenar biblioteca",
+      "createdAt": "Fecha de creación",
+      "createdAtDescription": "Creados primero",
+      "name": "Nombre",
+      "nameDescription": "Orden alfabético",
+      "updatedAt": "Última modificación",
+      "updatedAtDescription": "Modificados primero"
+    },
+    "toasts": {
+      "folderCreateFailed": "No se pudo crear la carpeta",
+      "folderRemoveFailed": "No se pudo eliminar la carpeta",
+      "folderUpdateFailed": "No se pudo actualizar la carpeta",
+      "notebookCreateFailed": "No se pudo crear el cuaderno",
+      "notebookRemoveFailed": "No se pudo eliminar el cuaderno",
+      "notebookUpdateFailed": "No se pudo actualizar el cuaderno",
+      "importing": "Importando cuaderno…",
+      "importSuccess": "Cuaderno importado exitosamente",
+      "importFailed": "No se pudo importar el cuaderno"
+    },
+    "untitledFolder": "Carpeta sin título",
+    "untitledNotebook": "Cuaderno sin título"
+  },
+  "notebook": {
+    "editTitle": "Editar el título del cuaderno",
+    "renamed": "Cuaderno renombrado",
+    "renameFailed": "No se pudo cambiar el nombre del cuaderno"
+  },
+  "panels": {
+    "addSource": "Añadir fuente",
+    "backToMaterial": "Volver al material",
+    "chat": "Chat",
+    "collapseAll": "Contraer todas las carpetas",
+    "collapseSources": "Contraer fuentes",
+    "collapseStudio": "Contraer estudio",
+    "expandAll": "Expandir todas las carpetas",
+    "expandSources": "Expandir fuentes",
+    "expandStudio": "Expandir estudio",
+    "newFolder": "Nueva carpeta",
+    "sections": "Secciones del cuaderno",
+    "sources": "Fuentes",
+    "studio": "Estudio",
+    "searchSources": "Buscar fuentes"
+  },
+  "resources": {
+    "basedOnBrief": "basado en el resumen",
+    "basedOnSources_one": "basado en {{count}} fuente",
+    "basedOnSources_many": "basado en {{count}} fuentes",
+    "basedOnSources_other": "basado en {{count}} fuentes",
+    "processingSources": "procesando fuentes"
+  },
+  "settings": {
+    "agentAccess": {
+      "descriptions": {
+        "inherit": "Usa el valor predeterminado del espacio de trabajo para este cuaderno.",
+        "off": "Los agentes no pueden acceder a este cuaderno.",
+        "on": "Los agentes pueden leer y modificar este cuaderno.",
+        "read_only": "Los agentes pueden leer este cuaderno pero no modificarlo."
+      },
+      "inherit": "Heredar ({{level}})",
+      "label": "Acceso de agentes",
+      "updateFailed": "No se pudo actualizar el acceso de agentes",
+      "updated": "Acceso de agentes actualizado",
+      "values": {
+        "off": "Desactivado",
+        "on": "Activado",
+        "read_only": "Solo lectura"
+      }
+    },
+    "appSettings": "Ajustes de la aplicación",
+    "ariaLabel": "Ajustes del cuaderno",
+    "cancel": "Cancelar",
+    "clearChat": "Borrar chat",
+    "delete": "Eliminar cuaderno",
+    "deleteConfirm": "¿Eliminar permanentemente “{{title}}” y todas las fuentes y notas asociadas?",
+    "deleted": "Cuaderno eliminado",
+    "deleteFailed": "No se pudo eliminar el cuaderno",
+    "deleting": "Eliminando…",
+    "description": "Edita o gestiona este cuaderno.",
+    "edit": "Editar cuaderno",
+    "export": "Exportar cuaderno",
+    "exporting": "Exportando cuaderno…",
+    "exportFailed": "No se pudo exportar el cuaderno",
+    "exportSuccess": "Cuaderno exportado exitosamente",
+    "groundingModeFailed": "No se pudo actualizar el modo de fundamentación",
+    "groundingModeUpdated": "Modo de fundamentación actualizado",
+    "thisNotebook": "este cuaderno",
+    "title": "Cuaderno"
+  },
+  "sources": {
+    "noSources": "Aún no hay fuentes. Añade una fuente primero para generar un material de estudio."
+  },
+  "studio": {
+    "generationActivity": "Actividad de generación",
+    "inProgress_one": "{{count}} en curso",
+    "inProgress_other": "{{count}} en curso",
+    "failedCount_one": "{{count}} fallida",
+    "failedCount_other": "{{count}} fallidas",
+    "dismissErrors": "Descartar errores",
+    "cancelGeneration": "Cancelar generación",
+    "dismiss": "Descartar",
+    "dismissError": "Descartar error",
+    "failedToGenerate": "No se pudo generar {{kind}}",
+    "generating": "Generando {{kind}}...",
+    "generationFailed": "La generación falló",
+    "audioOverview": {
+      "writing_script": "Redactando el guion del resumen…",
+      "synthesizing_audio": "Creando el audio…"
+    },
+    "newMaterial": "Nuevo material de estudio",
+    "noSourcesTooltip": "Añade al menos una fuente para generar materiales de estudio.",
+    "resources": {
+      "flashcards": "Tarjetas",
+      "mindMap": "Mapa mental",
+      "quiz": "Cuestionario",
+      "roadmap": "Ruta de aprendizaje",
+      "slides": "Diapositivas",
+      "audioOverview": "Resumen de audio"
+    },
+    "tooltipGenerating": "{{label}} (Generando...)"
+  },
+  "upload": {
+    "browse": "Examinar archivos",
+    "browseOrDrop": "Haz clic para examinar o arrastra y suelta una imagen",
+    "description": "Selecciona un archivo de imagen de tu equipo. Después puedes arrastrarlo y ampliarlo directamente en el lienzo de la portada.",
+    "formats": "JPG, PNG, WebP hasta 2MB",
+    "inputAria": "Subir imagen de portada del cuaderno",
+    "title": "Subir imagen de portada",
+    "tooLarge": "La imagen es demasiado grande ({{size}}MB). Máx. 2MB.",
+    "unsupportedFormat": "Formato de imagen no compatible ({{type}}). Usa JPG, PNG o WebP."
+  },
+  "viewer": {
+    "goBack": "Volver",
+    "loadFailed": "No se pudo cargar el material de estudio",
+    "select": "Selecciona un material de estudio para ver su contenido"
+  }
+}

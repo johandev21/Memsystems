@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build output & caches
+/dist
+/build
+*.tsbuildinfo
+
+# Environment files
+.env*
+!.env.example
+
+# Logs & debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Storage, Scratch & Temp
+/dev-storage/
+/backend/dev-storage/
+/.storage/
+/backend/storage/
+.scratch/
+.agents/
+skills-lock.json
+.temp
+.tmp
+
+# Local office/binary documents
+*.docx
+*.doc
+*.pptx
+*.xlsx

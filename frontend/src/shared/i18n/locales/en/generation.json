@@ -1,0 +1,309 @@
+{
+  "actions": {
+    "auto": "Auto",
+    "autoDecides": "Auto (AI decides)",
+    "back": "Back",
+    "custom": "Custom",
+    "done": "Done",
+    "generate": "Generate",
+    "generateKind": "Generate {{kind}}",
+    "generateNow": "Generate {{kind}} Now",
+    "nextStep": "Next Step",
+    "view": "View"
+  },
+  "capabilityGate": {
+    "chooseModel": "Choose a Model",
+    "description": "{{name}} doesn't support structured output, which study material generation needs. Choose a model that supports it to continue.",
+    "pickerTitle": "Choose a Model",
+    "refreshCatalog": "Refresh the catalog in Settings",
+    "searchPlaceholder": "Search models...",
+    "title": "This model can't generate study materials",
+    "unverifiedDescription": "Model capabilities couldn't be verified with the AI Gateway, so study material generation is blocked. Refresh the catalog in Settings, then choose a model that supports structured output."
+  },
+  "dialog": {
+    "close": "Close",
+    "gatewayDescription": "An AI Gateway key is required to generate study materials.",
+    "title": "Generate {{kind}}"
+  },
+  "errors": {
+    "connectionClosed": "Connection closed before finishing.",
+    "noRequestId": "No request ID returned from server",
+    "timedOut": "Generation timed out waiting for the server. Please try again."
+  },
+  "fields": {
+    "customInstructions": "Custom Instructions",
+    "destinationFolder": "Destination Folder",
+    "detailLevelStep2": "2. Detail Level",
+    "detailLevelStep3": "3. Detail Level",
+    "folder": "Folder",
+    "freeHint": "No sources selected — this will be generated from general knowledge.",
+    "instructions": "Instructions",
+    "knowledgeSources": "Knowledge Sources",
+    "knowledgeSourcesStep3": "3. Knowledge Sources",
+    "knowledgeSourcesStep4": "4. Knowledge Sources",
+    "sources": "Sources",
+    "targetDifficulty": "1. Target Difficulty"
+  },
+  "flashcards": {
+    "cardsLabel": "2. Cards",
+    "countMax": "{{count}} Cards (Max {{max}})",
+    "countMax_one": "{{count}} Card (Max {{max}})",
+    "countMax_other": "{{count}} Cards (Max {{max}})",
+    "count_one": "{{count}} Card",
+    "count_other": "{{count}} Cards",
+    "customCountAria": "Custom card count",
+    "difficulty": {
+      "easy": {
+        "desc": "Simple definitions & recall",
+        "title": "Basic"
+      },
+      "hard": {
+        "desc": "Deep analysis & application",
+        "title": "Advanced"
+      },
+      "medium": {
+        "desc": "Conceptual understanding",
+        "title": "Standard"
+      }
+    },
+    "difficultyLabel": "1. Difficulty",
+    "instructionsPlaceholder": "What topics should these flashcards cover?",
+    "sourcesLabel": "3. Knowledge Sources"
+  },
+  "kinds": {
+    "mind_map": "Mind Map",
+    "quiz": "Quiz",
+    "roadmap": "Roadmap",
+    "simple_flashcard": "Flashcards",
+    "slides": "Slides",
+    "audio_overview": "Audio Overview"
+  },
+  "knowledge": {
+    "defaultEmptySources": "No sources in notebook. Material will generate using general knowledge.",
+    "defaultPlaceholder": "What should this cover? Describe topics, focus areas, or tone...",
+    "emptySources": "No sources in notebook. {{kind}} will generate using general knowledge.",
+    "noneSelected": "None selected (General Knowledge)",
+    "searchAriaLabel": "Search sources",
+    "searchPlaceholder": "Search sources...",
+    "loadingSources": "Loading sources…",
+    "loadMoreSources": "Load more sources",
+    "selectAll": "Select visible",
+    "selected_one": "{{count}} source selected",
+    "selected_other": "{{count}} sources selected",
+    "selectedCount": "{{count}} selected",
+    "selectedCount_one": "{{count}} selected",
+    "selectedCount_other": "{{count}} selected"
+  },
+  "mindMap": {
+    "colorGroups": {
+      "grouped": {
+        "desc": "Color related concepts by theme",
+        "title": "Grouped colors"
+      },
+      "plain": {
+        "desc": "Use the standard node appearance",
+        "title": "Plain"
+      }
+    },
+    "customCountAria": "Custom node count",
+    "detail": {
+      "basic": {
+        "desc": "Key concepts and essential relationships",
+        "title": "Basic"
+      },
+      "detailed": {
+        "desc": "Richer labels and explanatory connections",
+        "title": "Detailed"
+      }
+    },
+    "instructionsPlaceholder": "What should this map explain? Describe the topic, question, or connections...",
+    "mapSizeLabel": "1. Map Size",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_other": "{{count}} nodes",
+    "nodeCountMax": "{{count}} nodes (max {{max}})",
+    "nodeCountMax_one": "{{count}} node (max {{max}})",
+    "nodeCountMax_other": "{{count}} nodes (max {{max}})",
+    "visualGroupingLabel": "3. Visual Grouping"
+  },
+  "options": {
+    "auto": {
+      "description": "AI picks the best fit."
+    }
+  },
+  "practice": {
+    "customProblemAria": "Custom problem count",
+    "difficulty": {
+      "easy": {
+        "desc": "Foundations & single steps",
+        "title": "Warmup"
+      },
+      "hard": {
+        "desc": "Multi-step & transfer",
+        "title": "Challenge"
+      },
+      "medium": {
+        "desc": "Balanced application",
+        "title": "Standard"
+      }
+    },
+    "instructionsPlaceholder": "Topics, skills, problem types (calculations, code reasoning, explanations)...",
+    "problemCount_one": "{{count}} Problem",
+    "problemCount_other": "{{count}} Problems",
+    "problemCountMax": "{{count}} Problems (Max {{max}})",
+    "problemCountMax_one": "{{count}} Problem (Max {{max}})",
+    "problemCountMax_other": "{{count}} Problems (Max {{max}})",
+    "problemsLabel": "2. Number of Problems"
+  },
+  "quiz": {
+    "customQuestionAria": "Custom question count",
+    "difficulty": {
+      "easy": {
+        "desc": "Basic recall & definitions",
+        "title": "Warmup"
+      },
+      "hard": {
+        "desc": "Deep reasoning & edge cases",
+        "title": "Challenge"
+      },
+      "medium": {
+        "desc": "Balanced application",
+        "title": "Standard"
+      }
+    },
+    "instructionsPlaceholder": "Provide specific focus areas, topics, or instructions for this quiz...",
+    "questionCount_one": "{{count}} Question",
+    "questionCount_other": "{{count}} Questions",
+    "questionCountMax": "{{count}} Questions (Max {{max}})",
+    "questionCountMax_one": "{{count}} Question (Max {{max}})",
+    "questionCountMax_other": "{{count}} Questions (Max {{max}})",
+    "questionPreset": "{{count}} Qs",
+    "questionPreset_one": "{{count}} Q",
+    "questionPreset_other": "{{count}} Qs",
+    "questionsLabel": "2. Number of Questions"
+  },
+  "roadmap": {
+    "autoLabel": "Auto (AI Decides optimal phases)",
+    "customPhaseAria": "Custom phase count",
+    "detail": {
+      "basic": {
+        "desc": "Phase titles & milestones only",
+        "title": "Basic"
+      },
+      "detailed": {
+        "desc": "In-depth topics & learning objectives",
+        "title": "Detailed"
+      }
+    },
+    "instructionsPlaceholder": "What do you want to learn? Describe the topic, goal, or target skill...",
+    "phaseCount_one": "{{count}} Phase",
+    "phaseCount_other": "{{count}} Phases",
+    "phaseCountMax": "{{count}} Phases (Max {{max}})",
+    "phaseCountMax_one": "{{count}} Phase (Max {{max}})",
+    "phaseCountMax_other": "{{count}} Phases (Max {{max}})",
+    "phasesLabel": "1. Number of Phases"
+  },
+  "slides": {
+    "count_one": "{{count}} Slide",
+    "count_other": "{{count}} Slides",
+    "countMax": "{{count}} Slides (Max {{max}})",
+    "countMax_one": "{{count}} Slide (Max {{max}})",
+    "countMax_other": "{{count}} Slides (Max {{max}})",
+    "customCountAria": "Custom slide count",
+    "detail": {
+      "basic": {
+        "desc": "Concise bullets",
+        "title": "Basic"
+      },
+      "detailed": {
+        "desc": "Rich bullets + body",
+        "title": "Detailed"
+      }
+    },
+    "instructionsPlaceholder": "What should this deck explain? Describe the topic, audience, or narrative arc...",
+    "numberOfSlidesLabel": "1. Number of Slides",
+    "themes": {
+      "academic": {
+        "desc": "Classic lecture style",
+        "title": "Academic"
+      },
+      "dark": {
+        "desc": "Slate deck, cyan accent",
+        "title": "Dark"
+      },
+      "editorial": {
+        "desc": "Warm paper, serif voice",
+        "title": "Editorial"
+      },
+      "light": {
+        "desc": "Bright, print-friendly",
+        "title": "Light"
+      },
+      "technical": {
+        "desc": "Deep navy, neon detail",
+        "title": "Technical"
+      },
+      "warm": {
+        "desc": "Bold ember energy",
+        "title": "Warm"
+      }
+    },
+    "themeTooltip": "{{title}}: {{desc}}",
+    "visualThemeLabel": "2. Visual Theme"
+  },
+  "standard": {
+    "briefLabel": "Brief instructions for {{kind}} (optional)",
+    "briefPlaceholder": "Describe what topics or focus areas to include in this {{kind}}..."
+  },
+  "toasts": {
+    "cancelled": "Generation cancelled",
+    "failed": "Failed to generate {{kind}}: {{message}}",
+    "startFailed": "Generation failed: {{message}}",
+    "success": "{{kind}} generated successfully!"
+  },
+  "wizard": {
+    "nextHintFocus": "Configure focus areas next",
+    "nextHintInstructions": "Configure custom instructions next",
+    "nextHintKnowledge": "Configure knowledge sources & brief next",
+    "nextHintOptions": "Continue configuring options next",
+    "stepAria": "Step {{step}}",
+    "stepOf": "Step {{step}} of {{total}}",
+    "title": "{{kind}} Setup"
+  },
+  "audioOverview": {
+    "briefLabel": "Focus and instructions",
+    "instructionsPlaceholder": "Describe the topics or ideas to emphasize in this audio overview...",
+    "sourceRequired": "Select at least one source. Audio Overviews use your selected material to keep the discussion grounded.",
+    "selectedSources": "Selected sources: {{sources}}",
+    "overviewSummary": "{{format}} · {{length}} · {{audience}}",
+    "nextHintAudience": "Choose who the overview is for next",
+    "synthesisFailed": "Audio generation failed. Check that the local Kokoro runtime is installed and configured, then try again.",
+    "format": {
+      "label": "Format",
+      "briefing": "Briefing",
+      "briefingDesc": "A quick, clear summary of the key ideas.",
+      "deep_dive": "Deep dive",
+      "deep_diveDesc": "A detailed exploration of the topic and its connections."
+    },
+    "length": {
+      "label": "Length",
+      "short": "Short (2–3 min)",
+      "shortDesc": "A focused overview of the essentials.",
+      "standard": "Standard (5–7 min)",
+      "standardDesc": "A balanced overview with room for context.",
+      "extended": "Extended (10–12 min)",
+      "extendedDesc": "A thorough overview with more examples and detail.",
+      "estimate": "Listening times are estimates."
+    },
+    "audience": {
+      "label": "Audience",
+      "new_to_topic": "New to the topic",
+      "new_to_topicDesc": "Introduce terms and explain the foundations.",
+      "some_background": "Some background",
+      "some_backgroundDesc": "Build on familiar ideas and explain new connections.",
+      "advanced": "Advanced",
+      "advancedDesc": "Focus on nuance, assumptions, and implications."
+    },
+    "selectedSourceCount_one": "{{count}} source selected",
+    "selectedSourceCount_other": "{{count}} sources selected"
+  }
+}

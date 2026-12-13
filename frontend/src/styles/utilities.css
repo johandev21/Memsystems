@@ -1,0 +1,410 @@
+/* utilities.css — z-index helpers and shared utilities */
+
+@layer utilities {
+  .z-popover {
+    z-index: var(--layer-popover);
+  }
+
+  .z-composer {
+    z-index: var(--layer-composer);
+  }
+
+  .z-floating-control {
+    z-index: var(--layer-floating-control);
+  }
+
+  .z-viewer {
+    z-index: var(--layer-viewer);
+  }
+
+  .z-viewer-popover {
+    z-index: var(--layer-viewer-popover);
+  }
+
+  .z-modal-backdrop {
+    z-index: var(--layer-modal-backdrop);
+  }
+
+  .z-modal-content {
+    z-index: var(--layer-modal-content);
+  }
+
+  .z-modal-popover {
+    z-index: var(--layer-modal-popover);
+  }
+}
+
+[data-reveal-word][data-active="true"] {
+  color: var(--foreground);
+}
+
+/* Named replacements for one-off arbitrary values (see shadcn/no-arbitrary-values). */
+
+@utility motion-chrome {
+  transition-property: background-color, border-color, box-shadow;
+}
+
+@utility motion-interactive {
+  transition-property: background-color, color, box-shadow;
+}
+
+@utility motion-background-transform {
+  transition-property: background-color, transform;
+}
+
+@utility motion-selection-press {
+  transition-property: background-color, color, transform;
+}
+
+@utility transition-button {
+  transition-property: background-color, border-color, box-shadow, color, opacity, translate;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility motion-tint {
+  transition-property: background-color, color;
+}
+
+@utility transition-frame {
+  transition-property: border-color, box-shadow;
+}
+
+@utility transition-color-shadow {
+  transition-property: color, box-shadow;
+}
+
+@utility transition-scale-fade {
+  transition-property: translate, scale, opacity;
+}
+
+@utility rounded-inherit {
+  border-radius: inherit;
+}
+
+@utility transition-elevation {
+  transition-property: background-color, box-shadow, transform;
+}
+
+@utility transition-fade {
+  transition-property: opacity, background-color;
+}
+
+@utility transition-object-position {
+  transition-property: object-position;
+}
+
+@utility transition-width {
+  transition-property: width;
+}
+
+@utility overflow-anchor-none {
+  /* The icon grid owns its scroll offset: browser-initiated anchoring
+     adjustments would knock rows out of alignment. */
+  overflow-anchor: none;
+}
+
+@utility pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@utility pb-safe-lg {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@utility pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@utility pt-safe-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility bg-theme-preview {
+  background: var(--tg-bg);
+}
+
+@utility shimmer-text {
+  background-size: 250% 100%, auto;
+}
+
+@utility notebook-library {
+  --notebook-folder-back: color-mix(in oklab, var(--background) 84%, var(--foreground));
+  --notebook-folder-front: color-mix(in oklab, var(--background) 93%, var(--foreground));
+  --notebook-folder-title: var(--foreground);
+  --notebook-empty-cover: color-mix(in oklab, var(--background) 93%, var(--foreground));
+  --notebook-art-border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --notebook-label-surface: color-mix(in oklab, var(--popover) 88%, transparent);
+  --notebook-label-foreground: var(--popover-foreground);
+  --notebook-overflow-surface: var(--primary);
+  --notebook-overflow-foreground: var(--primary-foreground);
+  --notebook-interaction: var(--primary);
+  --notebook-focus-ring: var(--ring);
+  --notebook-folder-radius: 16px;
+  --notebook-folder-highlight: color-mix(in oklab, var(--background) 86%, white);
+  --notebook-item-inset: 6px;
+  --notebook-item-radius: 22px;
+  --notebook-item-hover-surface: var(--surface-2);
+  --notebook-item-selected-ring: color-mix(in oklab, var(--notebook-interaction) 45%, transparent);
+  --notebook-item-transition: 140ms;
+  background: var(--background);
+  color: var(--foreground);
+  .dark & {
+    --notebook-folder-back: color-mix(in oklab, var(--background) 82%, var(--foreground));
+    --notebook-folder-front: color-mix(in oklab, var(--background) 74%, var(--foreground));
+    --notebook-empty-cover: color-mix(in oklab, var(--background) 84%, var(--foreground));
+    --notebook-art-border: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+}
+
+@utility library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 256px);
+  justify-content: start;
+  align-items: end;
+  gap: 24px;
+  @media (max-width: 639px) {
+    grid-template-columns: none;
+    grid-auto-columns: 256px;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding: 8px;
+    margin: -8px;
+  }
+}
+
+@utility library-folder-card {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 256px;
+  padding: 0;
+  border: 0;
+  height: 180.5px;
+  border-radius: var(--notebook-folder-radius);
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--notebook-item-inset));
+    z-index: -1;
+    border-radius: var(--notebook-item-radius);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px transparent;
+    pointer-events: none;
+    transition:
+      background-color var(--notebook-item-transition) var(--ease-out),
+      box-shadow var(--notebook-item-transition) var(--ease-out);
+  }
+  &[data-selected="true"]::before {
+    box-shadow: inset 0 0 0 1.5px var(--notebook-item-selected-ring);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::before {
+    box-shadow: inset 0 0 0 2px var(--notebook-focus-ring);
+  }
+  & .library-artwork > span {
+    border-radius: var(--notebook-folder-radius);
+  }
+  & .library-artwork path {
+    stroke: color-mix(in oklab, var(--notebook-folder-highlight) 18%, transparent);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:not([data-selected="true"]):hover::before {
+      background-color: var(--notebook-item-hover-surface);
+    }
+  }
+}
+
+@utility library-notebook-card {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 256px;
+  padding: 0;
+  border: 0;
+  height: 147px;
+  cursor: pointer;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--notebook-item-inset));
+    z-index: -1;
+    border-radius: var(--notebook-item-radius);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px transparent;
+    pointer-events: none;
+    transition:
+      background-color var(--notebook-item-transition) var(--ease-out),
+      box-shadow var(--notebook-item-transition) var(--ease-out);
+  }
+  &[data-selected="true"]::before {
+    box-shadow: inset 0 0 0 1.5px var(--notebook-item-selected-ring);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::before {
+    box-shadow: inset 0 0 0 2px var(--notebook-focus-ring);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:not([data-selected="true"]):hover::before {
+      background-color: var(--notebook-item-hover-surface);
+    }
+  }
+}
+
+@utility library-notebook-preview {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 256px;
+  padding: 0;
+  border: 0;
+  height: 147px;
+  box-shadow: var(--shadow-lg);
+  transform-origin: center;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+@utility library-folder-preview {
+  transform-origin: center;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+@utility library-drag-preview--over-folder {
+  /* Scale down dragged cards over a folder target to signal dropping into the folder. */
+  transform: scale(0.78);
+  transform-origin: center;
+  opacity: 0.94;
+}
+
+@utility library-drag-preview--over-breadcrumb {
+  /* Scale down dragged cards over a parent/root breadcrumb so the crumb stays visible. */
+  transform: scale(0.55);
+  transform-origin: center;
+  opacity: 0.94;
+}
+
+@utility library-artwork {
+  position: relative;
+  display: block;
+  pointer-events: none;
+  width: 256px;
+  height: 100%;
+  font-family: var(--font-primary);
+  font-weight: 500;
+}
+
+@utility library-notebook-surface {
+  box-shadow: inset 0 0 0 1px var(--notebook-art-border);
+}
+
+/* Display-only title: the name is inert text (editing is entered with F2 or the
+   card context menu), so it must not read as a field. The editable look lives
+   on library-inline-editable__input / library-artwork__title-input. */
+@utility library-inline-editable {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+@utility library-inline-editable__input {
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid var(--notebook-interaction);
+  border-radius: 0;
+  background: var(--notebook-folder-front);
+  color: var(--notebook-folder-title);
+  font: 500 20px/1.3 var(--font-primary);
+  outline: 0;
+}
+
+@utility library-notebook-card--dragging {
+  opacity: 0.35;
+}
+
+@utility library-artwork__folder-title {
+  width: 182px;
+  overflow: hidden;
+}
+
+@utility library-artwork__title-editor {
+  display: inline-block;
+  vertical-align: bottom;
+  max-width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+}
+
+@utility library-artwork__title-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  /* Inset shadow instead of border-bottom: see library-notebook-title-input. */
+  box-shadow: inset 0 -1px 0 var(--notebook-interaction);
+  border-radius: 0;
+  background: var(--notebook-folder-front);
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  outline: 0;
+}
+
+@utility library-inline-editable__sizer {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 100%;
+  overflow: hidden;
+  align-items: center;
+  & > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    white-space: pre;
+  }
+  & > span {
+    visibility: hidden;
+    min-width: 1ch;
+  }
+}
+
+@utility library-notebook-title-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  /* Inset shadow instead of border-bottom: a border would add 1px to the
+     input's auto height and shift the centered notebook icon. */
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--notebook-label-foreground) 40%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  outline: 0;
+  caret-color: var(--notebook-label-foreground);
+}
+
+@utility chat-turn-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}

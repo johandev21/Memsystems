@@ -1,0 +1,23 @@
+{
+  "descriptions": {
+    "default": "Neutro — lo que ves hoy",
+    "kanagawa": "Aqua olas y tinta sumi, equilibrado y sereno",
+    "tokyo-night": "Noche neón índigo, cian eléctrico y medianoche",
+    "nord": "Hielo ártico, noche polar y azul glaciar",
+    "rose-pine": "Atardecer aterciopelado, rosa empolvado y pino verde",
+    "matrix": "Lluvia digital ciber, verde fósforo y profundidad de terminal CRT",
+    "dracula": "Atardecer gótico vampírico, morado icónico, rosa neón y cian",
+    "monokai": "Carbón cálido oscuro, lima intenso, magenta eléctrico y oro ámbar"
+  },
+  "grid": {
+    "ariaLabel": "Tema",
+    "selected": "{{name}}, seleccionado",
+    "title": "Temas"
+  },
+  "scheme": {
+    "dark": "Oscuro",
+    "light": "Claro",
+    "system": "Sistema",
+    "title": "Esquema de color"
+  }
+}

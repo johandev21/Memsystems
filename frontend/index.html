@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171717" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Memsystems brings research, notes, and AI into one quiet workspace so you can go from scattered reading to a point of view." />
+    <meta property="og:title" content="Memsystems | Think with your sources" />
+    <meta property="og:description" content="A notebook for making sense of things." />
+    <meta property="og:type" content="website" />
+    <title>Memsystems | Think with your sources</title>
+    <script>
+      try {
+        var p = location.pathname;
+        var hasSess = /(?:^|;\s*)__session=/.test(document.cookie);
+        if (p === "/" || p === "/landing") {
+          var l = document.createElement("link");
+          l.rel = "preload";
+          l.as = "image";
+          l.type = "image/webp";
+          l.fetchPriority = "high";
+          l.setAttribute("fetchpriority", "high");
+          l.href = window.innerWidth < 640 ? "/landing/hero-athena-mobile.webp" : "/landing/hero-athena.webp";
+          document.head.appendChild(l);
+        }
+      } catch (e) {}
+    </script>
+    <script>
+      try {
+        var t = localStorage.getItem("memsystems-theme");
+        if (t && t !== "default") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <script>
+      try {
+        var hasSess = /(?:^|;\s*)__session=/.test(document.cookie);
+        if (hasSess) {
+          var m = location.pathname.match(/^\/notebooks\/([^/?#]+)/);
+          if (m) {
+            var id = decodeURIComponent(m[1]);
+            var p = fetch("/api/notebooks/" + encodeURIComponent(id), { credentials: "include" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) {
+                if (d) {
+                  var v = d.bannerVariants;
+                  var parts = [];
+                  if (v && v.w480) parts.push(v.w480 + " 480w");
+                  if (v && v.w960) parts.push(v.w960 + " 960w");
+                  var fallbackUrl = (v && (v.w960 || v.w480)) || d.bannerUrl;
+                  if (parts.length > 0 || fallbackUrl) {
+                    var l = document.createElement("link");
+                    l.rel = "preload";
+                    l.as = "image";
+                    l.fetchPriority = "high";
+                    l.setAttribute("fetchpriority", "high");
+                    if (parts.length > 0) {
+                      l.imageSrcset = parts.join(", ");
+                      l.imageSizes = "(min-width: 1024px) 60vw, 100vw";
+                    }
+                    if (fallbackUrl) l.href = fallbackUrl;
+                    document.head.appendChild(l);
+                  }
+                }
+                return d;
+              })
+              .catch(function () { return null; });
+            window.__MEMSYSTEMS_PREFETCH_NOTEBOOK__ = { id: id, promise: p };
+            var cp = fetch("/api/notebooks/" + encodeURIComponent(id) + "/chat", { credentials: "include" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .catch(function () { return null; });
+            window.__MEMSYSTEMS_PREFETCH_CHAT__ = { id: id, promise: cp };
+            if (window.innerWidth >= 1024) {
+              var smp = fetch("/api/notebooks/" + encodeURIComponent(id) + "/study-materials", { credentials: "include" })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .catch(function () { return null; });
+              window.__MEMSYSTEMS_PREFETCH_STUDY_MATERIALS__ = { id: id, promise: smp };
+            }
+          } else if (location.pathname === "/home") {
+            var lp = fetch("/api/library", { credentials: "include" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) {
+                if (d && Array.isArray(d.notebooks) && d.notebooks.length > 0) {
+                  var first = d.notebooks.find(function (n) { return n.folderId == null && n.bannerUrl; }) || d.notebooks.find(function (n) { return n.bannerUrl; });
+                  if (first) {
+                    var cu =
+                      (first.bannerVariants && first.bannerVariants.w480) ||
+                      (first.bannerVariants && first.bannerVariants.w240) ||
+                      first.bannerUrl;
+                    if (cu) {
+                      var cl = document.createElement("link");
+                      cl.rel = "preload";
+                      cl.as = "image";
+                      cl.fetchPriority = "high";
+                      cl.setAttribute("fetchpriority", "high");
+                      cl.href = cu;
+                      document.head.appendChild(cl);
+                    }
+                  }
+                }
+                return d;
+              })
+              .catch(function () { return null; });
+            window.__MEMSYSTEMS_PREFETCH_LIBRARY__ = { promise: lp };
+          }
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

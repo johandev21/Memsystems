@@ -1,0 +1,219 @@
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import { useTranslation } from "react-i18next";
+import { cn } from "@/shared/utils/cn";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/components/ui/tooltip";
+
+export interface InlineEditableTextProps {
+  value: string;
+  onSave: (value: string) => void;
+  onCancel?: () => void;
+  onDismiss?: (value: string) => void;
+  onEditingChange?: (editing: boolean) => void;
+  ariaLabel: string;
+  className?: string;
+  inputClassName?: string;
+  multiline?: boolean;
+  autoSize?: boolean;
+  maxLength?: number;
+  tooltip?: string;
+  editRequest?: number;
+  children?: ReactNode;
+}
+
+export function InlineEditableText({
+  value,
+  onSave,
+  onCancel,
+  onDismiss,
+  onEditingChange,
+  ariaLabel,
+  className,
+  inputClassName,
+  multiline = false,
+  autoSize = false,
+  maxLength,
+  tooltip,
+  editRequest = 0,
+  children,
+}: InlineEditableTextProps) {
+  const { t } = useTranslation("notebooks");
+  const [editing, setEditing] = useState(editRequest > 0);
+  const [prevEditRequest, setPrevEditRequest] = useState(editRequest);
+
+  if (editRequest !== prevEditRequest) {
+    setPrevEditRequest(editRequest);
+    if (editRequest > 0 && !editing) {
+      setEditing(true);
+    }
+  }
+
+  const handleCommit = (next: string) => {
+    setEditing(false);
+    if (next && next !== value) {
+      onSave(next);
+    } else {
+      onDismiss?.(next);
+    }
+  };
+
+  const handleCancel = () => {
+    setEditing(false);
+    onCancel?.();
+  };
+
+  useEffect(() => {
+    onEditingChange?.(editing);
+  }, [editing, onEditingChange]);
+
+  if (editing) {
+    return (
+      <InlineEditableInput
+        value={value}
+        multiline={multiline}
+        autoSize={autoSize}
+        maxLength={maxLength}
+        className={inputClassName}
+        ariaLabel={t("library.editAria", { label: ariaLabel })}
+        onCommit={handleCommit}
+        onCancel={handleCancel}
+      />
+    );
+  }
+
+  return (
+    <InlineEditableDisplay value={value} className={className} tooltip={tooltip}>
+      {children}
+    </InlineEditableDisplay>
+  );
+}
+
+interface InlineEditableInputProps {
+  value: string;
+  multiline?: boolean;
+  autoSize?: boolean;
+  maxLength?: number;
+  className?: string;
+  ariaLabel: string;
+  onCommit: (value: string) => void;
+  onCancel: () => void;
+}
+
+function InlineEditableInput({
+  value,
+  multiline = false,
+  autoSize = false,
+  maxLength,
+  className,
+  ariaLabel,
+  onCommit,
+  onCancel,
+}: InlineEditableInputProps) {
+  const [draft, setDraft] = useState(value);
+  const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }, []);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      onCancel();
+      return;
+    }
+    if (event.key === "Enter" && (!multiline || event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      event.stopPropagation();
+      onCommit(draft.trim());
+    }
+  };
+
+  const assignRef = (node: HTMLInputElement | HTMLTextAreaElement | null) => {
+    inputRef.current = node;
+  };
+
+  const shared = {
+    value: draft,
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setDraft(event.target.value),
+    onBlur: () => onCommit(draft.trim()),
+    onKeyDown: handleKeyDown,
+    onPointerDown: (event: PointerEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      event.stopPropagation(),
+    onDoubleClick: (event: MouseEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      event.stopPropagation(),
+    maxLength,
+    className: cn(className || "library-inline-editable__input"),
+    "aria-label": ariaLabel,
+  };
+
+  if (multiline) {
+    return <textarea {...shared} ref={assignRef} rows={3} />;
+  }
+
+  if (autoSize) {
+    return (
+      <span className="library-inline-editable__sizer">
+        <span aria-hidden="true">{draft || "\u00a0"}</span>
+        <input {...shared} ref={assignRef} size={1} />
+      </span>
+    );
+  }
+
+  return <input {...shared} ref={assignRef} />;
+}
+
+interface InlineEditableDisplayProps {
+  value: string;
+  className?: string;
+  tooltip?: string;
+  children?: ReactNode;
+}
+
+function InlineEditableDisplay({
+  value,
+  className,
+  tooltip,
+  children,
+}: InlineEditableDisplayProps) {
+  const titleRef = useRef<HTMLSpanElement>(null);
+  const [truncated, setTruncated] = useState(false);
+
+  useLayoutEffect(() => {
+    const el = titleRef.current;
+    if (!el) return;
+    const isTruncated = el.scrollWidth > el.clientWidth;
+    setTruncated(isTruncated);
+  }, [value, children]);
+
+  const title = (
+    <span
+      ref={titleRef}
+      data-library-title=""
+      className={cn("library-inline-editable", className)}
+    >
+      {children ?? value}
+    </span>
+  );
+
+  if (!tooltip || !truncated) return title;
+
+  return (
+    <Tooltip>
+      <TooltipTrigger render={title} />
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
+  );
+}

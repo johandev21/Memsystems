@@ -1,0 +1,139 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { useUploadStore } from "./use-upload-store";
+import type { useAddSourceDialogState } from "./use-add-source-dialog-state";
+import { useSourceFileUpload } from "./use-source-file-upload";
+import { startTextUpload, startUrlUpload } from "../utils/source-upload-actions";
+import { isYouTubeUrl } from "../utils/detect-document-type";
+
+function deriveTitleFromUrl(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    return parsed.hostname + (parsed.pathname.length > 1 ? parsed.pathname : "");
+  } catch {
+    return rawUrl;
+  }
+}
+
+export function useAddSourceActions(
+  notebookId: string,
+  sourceState: ReturnType<typeof useAddSourceDialogState>,
+  onCloseAndReset: () => void,
+) {
+  const { t } = useTranslation("sources");
+  const queryClient = useQueryClient();
+  const { uploadFiles } = useSourceFileUpload(notebookId);
+  const addPendingUpload = useUploadStore((state) => state.addPendingUpload);
+  const updatePendingUpload = useUploadStore((state) => state.updatePendingUpload);
+  const removePendingUpload = useUploadStore((state) => state.removePendingUpload);
+
+  const {
+    urlValue,
+    urlTitle,
+    captionText,
+    oauthToken,
+    textTitle,
+    textBody,
+  } = sourceState;
+
+  const handleSourceCreated = (uploadId: string, successMessage: string) => {
+    void queryClient.invalidateQueries({ queryKey: ["sources", notebookId] });
+    removePendingUpload(uploadId);
+    toast.success(successMessage);
+  };
+
+  const handleUploadAbort = (uploadId: string) => {
+    removePendingUpload(uploadId);
+  };
+
+  const handleUploadError = (uploadId: string, message: string, error: Error) => {
+    updatePendingUpload(uploadId, {
+      status: "failed",
+      errorMessage: error.message || message,
+    });
+    toast.error(error.message || message);
+  };
+
+  const handleStartUrlUpload = () => {
+    if (!urlValue.trim()) return;
+
+    const targetUrl = urlValue.trim();
+    const title = urlTitle.trim() || deriveTitleFromUrl(targetUrl);
+    const abortController = new AbortController();
+    onCloseAndReset();
+
+    const isYouTube = isYouTubeUrl(targetUrl);
+    const uploadId = addPendingUpload({
+      notebookId,
+      kind: "url",
+      modality: isYouTube ? "video" : undefined,
+      title,
+      url: targetUrl,
+      abortController,
+    });
+
+    startUrlUpload(
+      notebookId,
+      targetUrl,
+      urlTitle.trim() || undefined,
+      {
+        notebookId,
+        uploadId,
+        abortController,
+        onSuccess: () =>
+          handleSourceCreated(
+            uploadId,
+            isYouTube ? t("toasts.youtubeAdded") : t("toasts.urlAdded"),
+          ),
+        onAbort: () => handleUploadAbort(uploadId),
+        onError: (error) =>
+          handleUploadError(
+            uploadId,
+            isYouTube ? t("toasts.youtubeAddFailed") : t("toasts.urlAddFailed"),
+            error,
+          ),
+      },
+      {
+        captionText: captionText.trim() || undefined,
+        oauthToken: oauthToken.trim() || undefined,
+      },
+    );
+  };
+
+  const handleStartFileUpload = (files: File[]) => {
+    if (files.length === 0) return;
+    onCloseAndReset();
+    uploadFiles(files);
+  };
+
+  const handleStartTextUpload = () => {
+    if (!textBody.trim()) return;
+
+    const title = textTitle.trim() || t("toasts.pastedText");
+    const abortController = new AbortController();
+    onCloseAndReset();
+
+    const uploadId = addPendingUpload({
+      notebookId,
+      kind: "text",
+      title,
+      abortController,
+    });
+
+    startTextUpload(notebookId, title, textBody, {
+      notebookId,
+      uploadId,
+      abortController,
+      onSuccess: () => handleSourceCreated(uploadId, t("toasts.textAdded")),
+      onAbort: () => handleUploadAbort(uploadId),
+      onError: (error) => handleUploadError(uploadId, t("toasts.textAddFailed"), error),
+    });
+  };
+
+  return {
+    handleStartUrlUpload,
+    handleStartFileUpload,
+    handleStartTextUpload,
+  };
+}

@@ -1,0 +1,190 @@
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/shared/components/ui/command";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/shared/components/ui/dialog";
+import { cn } from "@/shared/utils/cn";
+import { CheckIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import type { ModelOption } from "../types/model.types";
+import { getProviderName } from "../utils/model-providers";
+import { ModelSelectorLogo, ModelSelectorName } from "./model-selector-logo";
+
+export {
+  ModelSelectorLogo,
+  ModelSelectorLogoGroup,
+  ModelSelectorName,
+  type ModelSelectorLogoGroupProps,
+  type ModelSelectorLogoProps,
+  type ModelSelectorNameProps,
+} from "./model-selector-logo";
+
+export type ModelSelectorProps = ComponentProps<typeof Dialog>;
+
+export const ModelSelector = (props: ModelSelectorProps) => <Dialog {...props} />;
+
+export type ModelSelectorTriggerProps = ComponentProps<typeof DialogTrigger>;
+
+export const ModelSelectorTrigger = (props: ModelSelectorTriggerProps) => (
+  <DialogTrigger {...props} />
+);
+
+export type ModelSelectorContentProps = ComponentProps<typeof DialogContent> & {
+  title?: ReactNode;
+};
+
+export const ModelSelectorContent = ({
+  className,
+  children,
+  title,
+  ...props
+}: ModelSelectorContentProps) => {
+  const { t } = useTranslation("ai");
+
+  return (
+    <DialogContent
+      aria-describedby={undefined}
+      className={cn(
+        "outline! border border-border! p-0 outline-border! outline-solid! overflow-hidden rounded-2xl bg-popover shadow-2xl [&>button]:top-2",
+        className,
+      )}
+      {...props}
+    >
+      <DialogTitle className="sr-only">{title ?? t("modelSelector.title")}</DialogTitle>
+      <Command className="**:data-[slot=command-input-wrapper]:h-auto [&_[cmdk-input-wrapper]]:border-0">
+        {children}
+      </Command>
+    </DialogContent>
+  );
+};
+
+export type ModelSelectorDialogProps = ComponentProps<typeof CommandDialog>;
+
+export const ModelSelectorDialog = (props: ModelSelectorDialogProps) => (
+  <CommandDialog {...props} />
+);
+
+export type ModelSelectorInputProps = ComponentProps<typeof CommandInput>;
+
+export const ModelSelectorInput = ({ className, ...props }: ModelSelectorInputProps) => (
+  <CommandInput className={cn("h-11 rounded-none border-0 px-3", className)} {...props} />
+);
+
+export type ModelSelectorListProps = ComponentProps<typeof CommandList>;
+
+export const ModelSelectorList = (props: ModelSelectorListProps) => <CommandList {...props} />;
+
+export type ModelSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
+
+export const ModelSelectorEmpty = (props: ModelSelectorEmptyProps) => <CommandEmpty {...props} />;
+
+export type ModelSelectorGroupProps = ComponentProps<typeof CommandGroup>;
+
+export const ModelSelectorGroup = (props: ModelSelectorGroupProps) => <CommandGroup {...props} />;
+
+export type ModelSelectorItemProps = ComponentProps<typeof CommandItem>;
+
+export const ModelSelectorItem = (props: ModelSelectorItemProps) => <CommandItem {...props} />;
+
+export type ModelSelectorShortcutProps = ComponentProps<typeof CommandShortcut>;
+
+export const ModelSelectorShortcut = (props: ModelSelectorShortcutProps) => (
+  <CommandShortcut {...props} />
+);
+
+export type ModelSelectorSeparatorProps = ComponentProps<typeof CommandSeparator>;
+
+export const ModelSelectorSeparator = (props: ModelSelectorSeparatorProps) => (
+  <CommandSeparator {...props} />
+);
+
+export interface ModelSelectorFilterProps {
+  checked: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  className?: string;
+}
+
+export const ModelSelectorFilter = ({
+  checked,
+  onCheckedChange,
+  className,
+}: ModelSelectorFilterProps) => {
+  const { t } = useTranslation("ai");
+
+  return (
+    <div className={cn("px-3 pt-2.5", className)}>
+      <label className="flex w-fit cursor-pointer items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(event) => onCheckedChange(event.currentTarget.checked)}
+          className="size-3.5 shrink-0 cursor-pointer accent-primary"
+        />
+        {t("modelSelector.filterStructuredOutput")}
+      </label>
+    </div>
+  );
+};
+
+export type ModelSelectorNoteProps = ComponentProps<"span">;
+
+export const ModelSelectorNote = ({ className, ...props }: ModelSelectorNoteProps) => (
+  <span className={cn("shrink-0 text-xs text-muted-foreground", className)} {...props} />
+);
+
+export interface ModelSelectorModelsProps {
+  groups: Record<string, ModelOption[]>;
+  selectedModel?: string;
+  capabilitiesVerified?: boolean;
+  onSelect: (modelId: string) => void;
+  emptyLabel?: string;
+  className?: string;
+}
+
+export const ModelSelectorModels = ({
+  groups,
+  selectedModel,
+  capabilitiesVerified: _capabilitiesVerified,
+  onSelect,
+  emptyLabel,
+  className,
+}: ModelSelectorModelsProps) => {
+  const { t } = useTranslation("ai");
+
+  return (
+    <ModelSelectorList className={className}>
+      <ModelSelectorEmpty>{emptyLabel ?? t("modelSelector.noModelsFound")}</ModelSelectorEmpty>
+      {Object.entries(groups).map(([provider, models]) => (
+        <ModelSelectorGroup key={provider} heading={getProviderName(provider)}>
+          {models.map((model) => {
+            const selected = selectedModel === model.id;
+            return (
+              <ModelSelectorItem
+                key={model.id}
+                value={model.id}
+                onSelect={() => onSelect(model.id)}
+                className="flex cursor-pointer items-center gap-2"
+              >
+                <ModelSelectorLogo provider={provider} />
+                <ModelSelectorName>{model.displayName}</ModelSelectorName>
+                {selected ? (
+                  <CheckIcon className="ml-auto size-4" />
+                ) : (
+                  <div className="ml-auto size-4" />
+                )}
+              </ModelSelectorItem>
+            );
+          })}
+        </ModelSelectorGroup>
+      ))}
+    </ModelSelectorList>
+  );
+};

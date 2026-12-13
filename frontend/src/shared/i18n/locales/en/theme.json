@@ -1,0 +1,23 @@
+{
+  "descriptions": {
+    "default": "Neutral — what you see today",
+    "kanagawa": "Wave aqua and sumi ink, balanced and serene",
+    "tokyo-night": "Neon indigo dusk, electric cyan and midnight",
+    "nord": "Arctic frost, polar night and glacial blue",
+    "rose-pine": "Velvet dusk, dusty rose and pine teal",
+    "matrix": "Cyber digital rain, phosphor green and CRT terminal depth",
+    "dracula": "Gothic vampire dusk, iconic purple, neon pink and cyan",
+    "monokai": "Warm dark charcoal, vivid lime, electric magenta and amber gold"
+  },
+  "grid": {
+    "ariaLabel": "Theme",
+    "selected": "{{name}}, selected",
+    "title": "Themes"
+  },
+  "scheme": {
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System",
+    "title": "Color scheme"
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "explain": "Explicar",
+    "generatedWithoutSources": "Generado sin fuentes del cuaderno.",
+    "learningObjectives": "Objetivos de aprendizaje",
+    "loadingReferences": "Cargando referencias de fuentes…",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "referencesError": "No se pudieron cargar las referencias de fuentes.",
+    "retryReferences": "Reintentar referencias",
+    "sourceReferenceUnavailable": "Referencia de fuente no disponible hasta que se cargue",
+    "sourceUnavailable": "Fuente no disponible",
+    "supportingSources": "Fuentes de apoyo"
+  },
+  "flashcard": {
+    "cardAria": "Tarjeta {{number}}: {{type}}",
+    "cardOf": "Tarjeta {{current}} de {{total}}",
+    "empty": "No hay tarjetas disponibles.",
+    "explainPrompt": "Estoy repasando tarjetas basadas en el material de origen y me gustaría ampliar mi comprensión de una de ellas.\n\nEn el anverso dice: \"{{front}}\"\n\nLa respuesta al reverso dice: \"{{back}}\"\n\nExplica este tema con más detalle.",
+    "flip": "Voltear",
+    "flipCard": "Voltear tarjeta",
+    "nextCard": "Tarjeta siguiente",
+    "previousCard": "Tarjeta anterior",
+    "questionBadge": "Pregunta",
+    "solution": "Solución",
+    "types": {
+      "answer": "Respuesta",
+      "question": "Pregunta"
+    }
+  },
+  "header": {
+    "exitFullscreen": "Salir de pantalla completa",
+    "exitFullscreenTitle": "Salir de pantalla completa (Esc)",
+    "fullscreenMode": "Modo pantalla completa",
+    "returnToFullscreen": "Volver a pantalla completa",
+    "returnToStudio": "Volver al resumen del Studio"
+  },
+  "kinds": {
+    "mind_map": "Mapa mental",
+    "quiz": "Cuestionario",
+    "roadmap": "Ruta de aprendizaje",
+    "simple_flashcard": "Tarjetas",
+    "slides": "Diapositivas",
+    "audio_overview": "Resumen de audio"
+  },
+  "kindsPlural": {
+    "mind_map": "Mapas mentales",
+    "quiz": "Cuestionarios",
+    "roadmap": "Rutas de aprendizaje",
+    "simple_flashcard": "Tarjetas",
+    "slides": "Diapositivas",
+    "audio_overview": "Resúmenes de audio"
+  },
+  "mindMap": {
+    "askInChat": "Preguntar en el chat",
+    "nodeActions": "Acciones para {{label}}",
+    "center": "Centrar el nodo seleccionado",
+    "collapse": "Contraer {{label}}",
+    "collapseAll": "Contraer todos los nodos",
+    "empty": "Este mapa mental aún no tiene nodos conectados.",
+    "expand": "Expandir {{label}}",
+    "expandAll": "Expandir todos los nodos",
+    "hint": "Arrastra para desplazarte · Usa la rueda para hacer zoom · Haz clic en un nodo para explorar",
+    "tooltips": {
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "center": "Centrar",
+      "expandAll": "Expandir",
+      "collapseAll": "Contraer"
+    },
+    "prompt": {
+      "context": " del material de estudio \"{{title}}\"",
+      "study": "Estoy estudiando el concepto del mapa mental \"{{label}}\"{{mindMapContext}}.\n\nExplícame este concepto en profundidad con ejemplos prácticos, ideas relacionadas y puntos clave que deba recordar."
+    },
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
+  },
+  "quiz": {
+    "answeredOf": "{{answered}} de {{total}} respondidas",
+    "backToResults": "Volver a los resultados",
+    "complete": "Cuestionario completado",
+    "correctStatus": "Tu respuesta es correcta.",
+    "empty": "No hay preguntas de cuestionario disponibles.",
+    "incorrectStatus": "Tu respuesta es incorrecta. La respuesta correcta es {{answer}}",
+    "options": {
+      "correctAnswer": "Respuesta correcta",
+      "yourAnswerCorrect": "Tu respuesta · Correcta",
+      "yourAnswerIncorrect": "Tu respuesta fue incorrecta"
+    },
+    "prompts": {
+      "correctExplanation": "Explicación correcta: \"{{text}}\"",
+      "explain": "Estoy repasando una pregunta de cuestionario y me gustaría una explicación más profunda de los conceptos.\n\nPregunta: {{question}}\n{{selected}}\nRespuesta correcta: \"{{answer}}\"\n{{explanation}}\n\nExplica por qué \"{{answer}}\" es correcta{{incorrect}} y desglosa los conceptos subyacentes en detalle.",
+      "noAnswer": "Ninguna respuesta seleccionada",
+      "providedExplanation": "Explicación proporcionada: \"{{text}}\"",
+      "selectedAnswer": "Mi respuesta seleccionada: \"{{text}}\" ({{status}})",
+      "statusCorrect": "Correcta",
+      "statusIncorrect": "Incorrecta",
+      "whyIncorrect": ", y por qué \"{{text}}\" fue incorrecta"
+    },
+    "question": "Pregunta {{number}}",
+    "questionsAnswered": "Preguntas respondidas",
+    "retake": "Repetir cuestionario",
+    "review": "Revisar cuestionario",
+    "scoreOf": "{{correct}} de {{total}} correctas",
+    "selectNotice": "Seleccionar una respuesta la comprueba de inmediato. No podrás cambiarla después.",
+    "stats": {
+      "correct": "Correctas",
+      "incorrect": "Incorrectas",
+      "unanswered": "Sin responder"
+    },
+    "submit": "Enviar cuestionario",
+    "unanswered": {
+      "description_one": "Aún tienes {{count}} pregunta sin responder. ¿Quieres revisarla antes de enviar?",
+      "description_many": "Aún tienes {{count}} preguntas sin responder. ¿Quieres revisarlas antes de enviar?",
+      "description_other": "Aún tienes {{count}} preguntas sin responder. ¿Quieres revisarlas antes de enviar?",
+      "review": "Revisar sin responder",
+      "submitAnyway": "Enviar de todos modos",
+      "title": "Preguntas sin responder"
+    },
+    "unansweredNotice": "Dejaste esta pregunta sin responder."
+  },
+  "roadmap": {
+    "fitRoadmap": "Ajustar ruta completa",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar",
+    "copyTopic": "Copiar {{title}}",
+    "keyObjectives": "Objetivos clave:",
+    "phase": "Fase {{number}}",
+    "prompt": {
+      "context": " (\"{{title}}\")",
+      "notAvailable": "N/D",
+      "study": "Estoy estudiando la Fase {{number}}: \"{{title}}\" de mi ruta de aprendizaje{{roadmapContext}}.\n\nDescripción de la fase: {{description}}\n\nTemas cubiertos en esta fase:\n{{topics}}\n\nActúa como mi tutor de IA interactivo para esta fase. Empieza con un resumen claro y de alto nivel de lo que dominaré en esta fase y luego hazme una pregunta conceptual inicial para comprobar mi comprensión y comenzar nuestra sesión de estudio."
+    },
+    "studyInChat": "Estudiar en el chat"
+  },
+  "skeleton": {
+    "kind": {
+      "mind_map": "Cargando mapa mental",
+      "quiz": "Cargando cuestionario",
+      "roadmap": "Cargando ruta de aprendizaje",
+      "simple_flashcard": "Cargando tarjeta simple",
+      "slides": "Cargando diapositivas"
+    },
+    "loadingDefault": "Cargando material de estudio",
+    "loadingSr": "Cargando material de estudio…"
+  },
+  "slides": {
+    "deckDesign": "Diseño de la presentación: {{preset}}",
+    "designPicker": "Estilo",
+    "designPickerAria": "Elegir estilo visual de las diapositivas",
+    "empty": "Aún no hay diapositivas en esta presentación.",
+    "exitPresent": "Salir de presentación",
+    "exportedToast": "PowerPoint exportado",
+    "exportFailedToast": "Error al exportar",
+    "exportPptx": "Exportar .pptx",
+    "goToSlide": "Ir a la diapositiva {{number}}",
+    "next": "Diapositiva siguiente",
+    "position": "Diapositiva {{current}} / {{total}}",
+    "present": "Presentar",
+    "presentAria": "Presentar en pantalla completa",
+    "presets": {
+      "academic": "Monografía Académica",
+      "dark": "Pizarra Arquitectónica",
+      "editorial": "Papel Editorial",
+      "light": "Minimalista Suizo",
+      "technical": "Ejecutivo Sereno",
+      "warm": "Estudio Cálido"
+    },
+    "previewAlt": "Vista previa de la diapositiva {{number}}: {{title}}",
+    "previewUnavailable": "Vista previa no disponible para esta diapositiva.",
+    "previous": "Diapositiva anterior",
+    "prompt": {
+      "body": "Cuerpo: {{body}}",
+      "content": "Contenido:\n{{lines}}",
+      "keyPoints": "Puntos clave:\n{{points}}",
+      "notAvailable": "N/D",
+      "study": "Estoy estudiando la diapositiva {{number}} (\"{{title}}\", rol: {{role}}) de mi presentación \"{{deck}}\".\n\nSubtítulo: {{subtitle}}\n{{keyPoints}}{{body}}{{content}}\nActúa como mi tutor para esta diapositiva: resúmela con claridad y luego hazme una pregunta de comprobación."
+    },
+    "speakerNotes": "Notas del orador: {{notes}}",
+    "studyInChat": "Estudiar esta diapositiva en el chat",
+    "unavailableAlt": "Diapositiva {{number}} no disponible: {{title}}"
+  },
+  "unsupportedMaterial": "Tipo de material no compatible",
+  "audioOverview": {
+    "setupTitle": "Configuración del resumen de audio",
+    "nextStep": "Siguiente paso",
+    "back": "Atrás",
+    "nextHintAudience": "A continuación, elige a quién va dirigido el resumen",
+    "nextHintInstructions": "Revisa el enfoque y las instrucciones a continuación",
+    "savedSources": "Se usarán {{count}} fuentes guardadas en el reemplazo.",
+    "overviewSummary": "{{format}} · {{length}} · {{audience}}",
+    "instructionsPlaceholder": "Describe los temas o ideas que debe destacar este resumen de audio...",
+    "sourceRequired": "Este resumen no tiene fuentes guardadas, así que no se puede volver a generar.",
+    "playerLabel": "Reproductor de audio de {{title}}",
+    "playbackError": "No se pudo reproducir el audio. Inténtalo de nuevo.",
+    "transcript": "Transcripción",
+    "citations": "Citas del resumen de audio",
+    "regenerate": "Volver a generar el resumen",
+    "regenerating": "Generando reemplazo. El resumen actual seguirá disponible hasta que esté listo.",
+    "writing_script": "Redactando el guion de reemplazo. El resumen actual sigue disponible.",
+    "synthesizing_audio": "Creando el audio de reemplazo. El resumen actual sigue disponible.",
+    "regenerateError": "No se pudo volver a generar el resumen. La versión actual no ha cambiado.",
+    "cancel": "Cancelar generación",
+    "dismiss": "Conservar resumen actual",
+    "briefLabel": "Enfoque e instrucciones",
+    "format": {
+      "label": "Formato",
+      "briefing": "Resumen",
+      "briefingDesc": "Un resumen breve y claro de las ideas principales.",
+      "deep_dive": "Análisis profundo",
+      "deep_diveDesc": "Una exploración detallada del tema y sus conexiones."
+    },
+    "length": {
+      "label": "Duración",
+      "short": "Corto (2–3 min)",
+      "shortDesc": "Un resumen centrado en lo esencial.",
+      "standard": "Estándar (5–7 min)",
+      "standardDesc": "Un resumen equilibrado con contexto suficiente.",
+      "extended": "Extendido (10–12 min)",
+      "extendedDesc": "Un resumen completo con más ejemplos y detalles.",
+      "estimate": "Los tiempos de escucha son estimados."
+    },
+    "audience": {
+      "label": "Público",
+      "new_to_topic": "Sin conocimientos previos",
+      "new_to_topicDesc": "Introduce los términos y explica los fundamentos.",
+      "some_background": "Con algunos conocimientos",
+      "some_backgroundDesc": "Amplía ideas conocidas y explica nuevas conexiones.",
+      "advanced": "Avanzado",
+      "advancedDesc": "Se centra en matices, supuestos e implicaciones."
+    },
+    "transcriptFor": "Transcripción: {{title}}",
+    "player": {
+      "play": "Reproducir {{title}}",
+      "pause": "Pausar {{title}}",
+      "rewind": "Retroceder 15 segundos en {{title}}",
+      "forward": "Avanzar 15 segundos en {{title}}",
+      "progress": "Posición de reproducción",
+      "speed": "Velocidad de reproducción",
+      "retry": "Reintentar",
+      "ready": "Listo para reproducir",
+      "playing": "Reproduciendo",
+      "buffering": "Cargando audio",
+      "waveformUnavailable": "Forma de onda no disponible. Los controles de reproducción siguen disponibles."
+    },
+    "metadataSourceCount_one": "{{count}} fuente",
+    "metadataSourceCount_other": "{{count}} fuentes",
+    "timingUnavailable": "Vuelve a generar este resumen para activar el resaltado sincronizado de la transcripción."
+  }
+}

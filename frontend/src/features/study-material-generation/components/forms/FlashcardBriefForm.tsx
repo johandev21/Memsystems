@@ -1,0 +1,135 @@
+import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { BriefChoiceField } from "./brief-choice-field";
+import { BriefInstructionsStep } from "./brief-instructions-step";
+import {
+  BriefFieldLabel,
+  BriefNextButton,
+  BriefStep,
+  BriefStepFields,
+  BriefStepFooter,
+  BriefStepHint,
+} from "./brief-step";
+import { BriefWizardHeader } from "./brief-wizard-header";
+import { CountSelector } from "./count-selector";
+import { GenerationSourcePopover } from "./generation-source-popover";
+import type { BaseMaterialFormProps } from "./types";
+import { useBriefWizard } from "./use-brief-wizard";
+
+const TOTAL_STEPS = 2;
+const CARD_PRESETS = [10, 15, 20] as const;
+
+export function FlashcardBriefForm({
+  notebookId,
+  value,
+  onChange,
+  onSubmit,
+  submitLabel,
+  disabled = false,
+}: BaseMaterialFormProps) {
+  const { t } = useTranslation("generation");
+  const { step, setStep, hasSources, hasInstructions, canSubmit, patchFormData } =
+    useBriefWizard({ notebookId, value, onChange, disabled, totalSteps: TOTAL_STEPS });
+
+  const rawDifficulty = value.difficulty as string | undefined;
+  const difficulty = (rawDifficulty === "auto" || !rawDifficulty ? "medium" : rawDifficulty) as
+    | "easy"
+    | "medium"
+    | "hard";
+  const cardCount = value.questionCount || 15;
+
+  const difficultyOptions = [
+    {
+      id: "easy",
+      title: t("flashcards.difficulty.easy.title"),
+      desc: t("flashcards.difficulty.easy.desc"),
+    },
+    {
+      id: "medium",
+      title: t("flashcards.difficulty.medium.title"),
+      desc: t("flashcards.difficulty.medium.desc"),
+    },
+    {
+      id: "hard",
+      title: t("flashcards.difficulty.hard.title"),
+      desc: t("flashcards.difficulty.hard.desc"),
+    },
+  ] as const;
+
+  const cardCountLabel =
+    cardCount >= 50
+      ? t("flashcards.countMax", { count: cardCount, max: 50 })
+      : t("flashcards.count", { count: cardCount });
+
+  return (
+    <div className="flex flex-1 flex-col gap-5 font-sans text-text-tertiary">
+      <BriefWizardHeader
+        title={t("wizard.title", { kind: t("kinds.simple_flashcard") })}
+        step={step}
+        totalSteps={TOTAL_STEPS}
+        onStepChange={setStep}
+      />
+      {step === 1 ? (
+        <BriefStep>
+          <BriefStepFields>
+            <BriefChoiceField
+              label={t("flashcards.difficultyLabel")}
+              options={difficultyOptions}
+              value={difficulty}
+              onChange={(next) => patchFormData({ difficulty: next })}
+              columns={3}
+            />
+
+            <CountSelector
+              label={t("flashcards.cardsLabel")}
+              summary={cardCountLabel}
+              value={cardCount}
+              presets={CARD_PRESETS}
+              min={1}
+              max={50}
+              customDefault={25}
+              customAriaLabel={t("flashcards.customCountAria")}
+              onValueChange={(next) => patchFormData({ questionCount: next })}
+            />
+
+            <div className="flex flex-col gap-2">
+              <BriefFieldLabel required={!hasInstructions}>
+                {t("flashcards.sourcesLabel")}
+              </BriefFieldLabel>
+              <GenerationSourcePopover
+                notebookId={notebookId}
+                selectedIds={value.sourceIds}
+                onChange={(sourceIds) => patchFormData({ sourceIds })}
+                emptyMessage={t("knowledge.emptySources", { kind: t("kinds.simple_flashcard") })}
+              />
+            </div>
+          </BriefStepFields>
+
+          <BriefStepFooter>
+            <BriefStepHint>{t("wizard.nextHintInstructions")}</BriefStepHint>
+            <BriefNextButton onClick={() => setStep(2)}>
+              {t("actions.nextStep")}
+              <ArrowRight className="size-4" />
+            </BriefNextButton>
+          </BriefStepFooter>
+        </BriefStep>
+      ) : (
+        <BriefInstructionsStep
+          notebookId={notebookId}
+          brief={value.brief}
+          folderId={value.folderId}
+          hasSources={hasSources}
+          canSubmit={canSubmit}
+          submitLabel={submitLabel ?? t("actions.generateKind", { kind: t("kinds.simple_flashcard") })}
+          placeholder={t("flashcards.instructionsPlaceholder")}
+          textareaId="brief-flashcards"
+          disabled={disabled}
+          onBriefChange={(brief) => patchFormData({ brief })}
+          onFolderIdChange={(folderId) => patchFormData({ folderId })}
+          onBack={() => setStep(1)}
+          onSubmit={onSubmit}
+        />
+      )}
+    </div>
+  );
+}

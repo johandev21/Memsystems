@@ -1,0 +1,60 @@
+/* overrides.css — contextual dark-mode overrides for specific surfaces */
+
+/* Dialogs contain denser forms than the surrounding workspace. Keep their
+   dark-mode controls distinct without changing the light theme or global dark surfaces.
+   Scoped to default theme so custom palettes preserve their tinted dialog colors. */
+html:not([data-theme]) .dark [data-slot="dialog-content"],
+html:not([data-theme]) .dark [data-slot="alert-dialog-content"],
+html[data-theme="default"] .dark [data-slot="dialog-content"],
+html[data-theme="default"] .dark [data-slot="alert-dialog-content"] {
+  --card: oklch(0.23 0 0);
+  --muted: oklch(0.31 0 0);
+  --muted-foreground: oklch(0.82 0 0);
+  --border: oklch(0.39 0 0);
+  --input: oklch(0.37 0 0);
+}
+
+/* Study-material generation dialogs: keep the border quiet and professional in
+   dark mode. A single subtle gray line instead of a high-contrast edge, and the
+   faint ring glow is dropped so the edge reads as one clean line. */
+.dark .generate-material-dialog {
+  --tw-ring-color: transparent;
+  border-color: oklch(0.28 0 0);
+}
+
+/* Give interactive popover rows enough separation from the dark surface.
+   Hover separation applies to unselected rows only so selected rows keep
+   their selected background and foreground on hover. */
+.dark [data-slot="popover-content"] .cursor-pointer:not(.bg-primary):is(:hover),
+.dark [data-slot="popover-content"] .cursor-pointer:is(:focus-visible) {
+  background-color: var(--popover-hover);
+  color: var(--foreground);
+}
+
+.dark [data-slot="popover-content"] [data-slot="button"]:is(:hover, :focus-visible) {
+  background-color: var(--popover-hover) !important;
+  color: var(--foreground);
+}
+
+.dark
+  [data-slot="popover-content"]
+  [data-slot="button"].text-destructive:is(:hover, :focus-visible) {
+  color: var(--destructive) !important;
+}
+
+/* Smooth route navigation top progress indicator */
+@keyframes route-progress {
+  0% {
+    transform: translateX(-100%) scaleX(0.2);
+  }
+  50% {
+    transform: translateX(0%) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.2);
+  }
+}
+
+.animate-route-progress {
+  animation: route-progress 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
